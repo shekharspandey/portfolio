@@ -2,423 +2,1487 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shekhar Pandey | Web Developer Portfolio</title>
-    <meta name="keywords" content="web developer, backend developer, laravel, codeIgniter, api development">
-    <meta name="description" content="As an experienced web developer, I am committed to creating captivating digital experiences. Fueled by a drive for innovation and an unwavering commitment to perfection, I infuse each project with creativity, precision, and a distinctive perspective. Whether it's leveraging PHP, Laravel, CodeIgniter, MySQL, jQuery, JavaScript, or delving into the MERN stack, I thrive on pushing boundaries and delivering exceptional results.">
-    <link rel="shortcut icon" href="assets/img/letter-s.png" type="image/x-icon">
-    <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/media.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shekhar Pandey — Full Stack Software Engineer</title>
+  <meta name="description"
+    content="Full Stack Software Engineer based in Delhi, India. Building scalable backend architectures and modern web applications with MERN, React, Next.js, NestJS, and Laravel.">
+  <meta name="author" content="Shekhar Pandey">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shekhar Pandey — Full Stack Software Engineer">
+  <meta property="og:description"
+    content="Full Stack Software Engineer specializing in MERN, React, Next.js, NestJS, and Laravel. Engineering scalable backends and refined web experiences.">
+  <meta property="og:url" content="https://shekharpandey.com/">
+  <meta property="og:image" content="./assets/images/project-portfolio.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@pandeyshekhar47">
+  <meta name="twitter:title" content="Shekhar Pandey — Full Stack Software Engineer">
+  <meta name="twitter:description"
+    content="Full Stack Software Engineer specializing in MERN, React, Next.js, NestJS, and Laravel.">
+  <meta name="twitter:image" content="./assets/images/project-portfolio.png">
+
+  <!-- Favicon (relative path for GitHub Pages compatibility) -->
+  <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg">
+  <link rel="shortcut icon" href="./assets/images/favicon.svg">
+
+  <!-- Anti-Flicker Theme Initialization (runs synchronously before first paint) -->
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('portfolio-theme');
+        var mode = (stored === 'light' || stored === 'dark' || stored === 'system') ? stored : 'system';
+        var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var resolved = mode === 'system' ? (prefersDark ? 'dark' : 'light') : mode;
+        var root = document.documentElement;
+        if (resolved === 'dark') {
+          root.classList.add('dark');
+        } else {
+          root.classList.remove('dark');
+        }
+        root.dataset.themeMode = mode;
+        root.style.colorScheme = resolved;
+      } catch (e) { }
+    })();
+  </script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'SF Pro Text', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            apple: {
+              bg: '#ffffff',
+              surface: '#f5f5f7',
+              ink: '#1d1d1f',
+              muted: '#6e6e73',
+              blue: '#0066cc',
+              darkBg: '#000000',
+              darkSurface: '#111113',
+              darkElevated: '#1c1c1e',
+              darkInk: '#f5f5f7',
+              darkMuted: '#a1a1a6',
+              darkBlue: '#2997ff',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="./assets/css/style.css">
 </head>
 
-<body>
-    <header>
-        <nav>
-            <div class="container navbar flex">
-                <a href="#" class="logo">
-                    <h2>Shekhar <span>Pandey</span></h2>
-                </a>
-                <div class="nav-links" id="nav-links">
-                    <ul class="flex">
-                        <li><a href="#" class="home hover-link active">Home</a></li>
-                        <li><a href="#about" class="hover-link">About</a></li>
-                        <li><a href="#services" class="hover-link">Services</a></li>
-                        <li><a href="#projects" class="hover-link">Projects</a></li>
-                        <li><a href="#blogs" class="hover-link">Blogs</a></li>
-                        <li><a href="#contact" class="contact hover-link">Contact</a></li>
-                    </ul>
-                </div>
-                <div class="right-items flex">
-                    <i id="toggle-theme" class="theme-icon fa-solid fa-circle-half-stroke" aria-label="Toggle Theme"></i>
-                    <a href="#contact" class="contact-button primary-button flex">
-                        <span class="button-text">Let’s Talk <i class="fa-solid fa-arrow-trend-up"></i></span>
-                    </a>
-                    <a href="#" class="nav-toggle" id="nav-toggle">
-                        <i class="fa-solid fa-bars"></i>
-                    </a>
-                </div>
-            </div>
+<body
+  class="bg-[#f6f7f9] text-[#1d1d1f] dark:bg-[#0b0c0f] dark:text-[#f5f5f7] antialiased selection:bg-[#0066cc]/15 selection:text-[#0066cc] dark:selection:bg-[#3b9eff]/25 dark:selection:text-[#3b9eff]">
+
+  <!-- Skip to Content -->
+  <a href="#home"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#0066cc] focus:text-white focus:text-sm focus:font-medium">
+    Skip to content
+  </a>
+
+  <!-- Navigation Header -->
+  <header id="site-header" class="glass-header fixed top-0 inset-x-0 z-50 transition-colors">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand -->
+        <a href="#home"
+          class="text-base sm:text-lg font-semibold tracking-tight text-[#1d1d1f] dark:text-[#f5f5f7] hover:opacity-80 transition-opacity">
+          Shekhar Pandey
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7">
+          <a href="#about"
+            class="nav-link text-[13px] font-medium text-[#6e6e73] dark:text-[#a1a1a6] hover:text-[#1d1d1f] dark:hover:text-[#f5f5f7] transition-colors">About</a>
+          <a href="#stack"
+            class="nav-link text-[13px] font-medium text-[#6e6e73] dark:text-[#a1a1a6] hover:text-[#1d1d1f] dark:hover:text-[#f5f5f7] transition-colors">Tech
+            Stack</a>
+          <a href="#projects"
+            class="nav-link text-[13px] font-medium text-[#6e6e73] dark:text-[#a1a1a6] hover:text-[#1d1d1f] dark:hover:text-[#f5f5f7] transition-colors">Projects</a>
+          <a href="#services"
+            class="nav-link text-[13px] font-medium text-[#6e6e73] dark:text-[#a1a1a6] hover:text-[#1d1d1f] dark:hover:text-[#f5f5f7] transition-colors">Services</a>
+          <a href="#contact"
+            class="nav-link text-[13px] font-medium text-[#6e6e73] dark:text-[#a1a1a6] hover:text-[#1d1d1f] dark:hover:text-[#f5f5f7] transition-colors">Contact</a>
         </nav>
-    </header>
 
-    <main>
-        <section style="background-image: url('assets/img/background.svg'); background-repeat: no-repeat;">
-            <div class="container hero-section flex">
-                <div class="left-hero flex">
-                    <h1 class="hero-title">Hello, I'm</h1>
-                    <h1 class="hero-title">Shekhar Suman Pandey</h1>
-                    <p class="hero-desc">A seasoned web developer, dedicated to crafting immersive online experiences. With a passion for innovation and a relentless pursuit of excellence, I bring creativity, precision, and a unique perspective to every project.</p>
-                    <a href="assets/img/shekhar_backend_developer_resume.pdf" target="_blank" class="resume-button primary-button">
-                        Get Resume <i class="fa-solid fa-download"></i>
-                    </a>
-                </div>
-                <div class="right-hero">
-                    <img src="assets/img/hero-img.png" alt="Main Banner">
-                </div>
-            </div>
-        </section>
-
-        <section>
-            <div id="about" class="container about-section flex">
-                <div class="heading">
-                    <h2 class="heading-title">About Me</h2>
-                </div>
-                <div class="about-info">
-                    <p class="info-para">
-                        As a seasoned Backend Developer with over 2 years of experience, I specialize in Laravel
-                        and CodeIgniter frameworks, leveraging my expertise to craft robust and scalable web
-                        applications that drive business success. My passion for backend development stems from a
-                        relentless pursuit of excellence and a deep understanding of industry best practices.
-                    </p>
-                    <p class="info-para">
-                        My name is Shekhar Pandey, and I am committed to delivering exceptional results. With a
-                        proven track record of delivering high-quality software solutions, I bring a wealth of
-                        technical knowledge and problem-solving skills to every project. I thrive in dynamic
-                        environments, where I can collaborate with cross-functional teams to overcome challenges and
-                        achieve project objectives.
-                    </p>
-                    <p class="info-para">
-                        You can contact me at <a href="mailto:pandeyshekhar47@gmail.com">pandeyshekhar47@gmail.com</a>
-                        or via phone at <a href="tel:+918392947045">+918392947045</a>. I am passionate about building
-                        long-lasting
-                        relationships with clients and stakeholders, and I am dedicated to providing unparalleled
-                        customer service and support throughout the development process.
-                    </p>
-                    <p class="info-para">
-                        If you are seeking a dedicated and results-driven Backend Developer who is committed to
-                        exceeding expectations, I would love to hear from you. Let's collaborate to turn your vision
-                        into reality and create impactful digital solutions that propel your business forward.
-                    </p>
-                </div>
-                <h3 class="heading-title">Skills</h3>
-                <div class="skills-container">
-                    <div class="skills-section flex">
-                        <div class="skill-box flex">
-                            <i class="fa-brands fa-php"></i>
-                            <h4>PHP</h4>
-                            <p>10+ Projects</p>
-                        </div>
-                        <div class="skill-box flex">
-                            <i class="fa-brands fa-laravel"></i>
-                            <h4>Laravel</h4>
-                            <p>10+ Projects</p>
-                        </div>
-                        <div class="skill-box flex">
-                            <i class="fa-solid fa-fire-flame-curved"></i>
-                            <h4>CodeIgniter</h4>
-                            <p>5+ Projects</p>
-                        </div>
-                        <div class="skill-box flex">
-                            <i class="fa-solid fa-database"></i>
-                            <h4>MySQL</h4>
-                            <p>10+ Projects</p>
-                        </div>
-                    </div>
-                    <div class="skills-section flex">
-                        <div class="skill-box flex">
-                            <i class="fa-brands fa-node-js"></i>
-                            <h4>JavaScript</h4>
-                            <p>10+ Projects</p>
-                        </div>
-                        <div class="skill-box flex">
-                            <i class="fa-brands fa-node"></i>
-                            <h4>NodeJS</h4>
-                            <p>5+ Projects</p>
-                        </div>
-                        <div class="skill-box flex">
-                            <i class="fa-brands fa-node-js"></i>
-                            <h4>ExpressJs</h4>
-                            <p>5+ Projects</p>
-                        </div>
-                        <div class="skill-box flex">
-                            <i class="fa-solid fa-database"></i>
-                            <h4>MongoDB</h4>
-                            <p>5+ Projects</p>
-                        </div>
-                    </div>
-                    <div class="skills-section flex">
-                        <div class="skill-box flex">
-                            <i class="fa-brands fa-js"></i>
-                            <h4>jquery</h4>
-                            <p>10+ Projects</p>
-                        </div>
-                        <div class="skill-box flex">
-                            <i class="fa-brands fa-css3"></i>
-                            <h4>CSS</h4>
-                            <p>10+ Projects</p>
-                        </div>
-                        <div class="skill-box flex">
-                            <i class="fa-brands fa-aws"></i>
-                            <h4>AWS</h4>
-                            <p>10+ Projects</p>
-                        </div>
-                        <div class="skill-box flex">
-                            <i class="fa-brands fa-cpanel"></i>
-                            <h4>cPanels</h4>
-                            <p>5+ Projects</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section>
-            <div id="services" class="container service-section flex">
-                <div class="heading">
-                    <h2 class="heading-title">Services</h2>
-                    <p>Specializing in comprehensive backend development, API creation, and seamless server deployment, I bring robust solutions to the forefront of web development. Expertise in backend architecture, API integrations, and deployment strategies. Let's collaborate to transform your ideas into efficient, high-performing realities.</p>
-                    <div class="heading-line"></div>
-                </div>
-                <div class="service-info flex">
-                    <div class="service-box flex">
-                        <i class="fa-solid fa-earth-asia"></i>
-                        <h3>WEB DEVELOPMENT</h3>
-                        <p>As a backend developer, I specialize in building web applications using the Laravel and CodeIgniter frameworks. With these frameworks, I can create robust and scalable web solutions that meet the needs of businesses of all sizes. From custom web development to e-commerce platforms, I have the skills to build web applications like CRMs, admin panels and many other type of applications also.</p>
-                    </div>
-                    <div class="service-box flex">
-                        <i class="fa-solid fa-plug"></i>
-                        <h3>API DEVELOPMENT</h3>
-                        <p>I also specialize in API development using Laravel and CodeIgniter. APIs are the backbone of modern web applications, and I can create custom APIs that meet the needs of any business. From RESTful APIs to SOAP APIs, I can create APIs that provide a seamless and intuitive experience for end-users. By using the latest technologies and industry best practices, I can build APIs that are secure, scalable, and easy to use.</p>
-                    </div>
-                    <div class="service-box flex">
-                        <i class="fa-solid fa-server"></i>
-                        <h3>DEPLOYMENT</h3>
-                        <p>When it comes to server deployment and management, I have extensive experience working with AWS and other cPanel services. From server setup to configuration and maintenance, I can deploy and manage servers that meet the needs of any business. Whether you need hosting for a small web application or a large-scale e-commerce platform, I can help you deploy and manage a reliable & scalable server.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section>
-            <div id="projects" class="container project-section flex">
-                <div class="heading">
-                    <h2 class="heading-title">Projects</h2>
-                    <p>Explore a showcase of my work, highlighting diverse projects and accomplishments across various domains. From web applications to backend systems, each project reflects meticulous attention to detail and innovative problem-solving skills. Dive into these case studies to witness the synergy of technology, creativity, and functionality.</p>
-                    <div class="heading-line"></div>
-                </div>
-                <div class="project-list flex">
-                    <div class="project-box flex">
-                        <img src="assets/img/tawid-banner.jpg" alt="Project Image">
-                        <div class="project-info flex">
-                            <h3>Tawid</h3>
-                            <a href="https://play.google.com/store/apps/details?id=com.app.tawid&pcampaignid=web_share" target="_blank">
-                                Mobile Application
-                            </a>
-                            <p>This application facilitates the process of claiming refunds from flight companies for flight delays, cancellations and overbookings.</p>
-                        </div>
-                    </div>
-                    <div class="project-box flex">
-                        <img src="assets/img/uncruise-banner.jpg" alt="Project Image">
-                        <div class="project-info flex">
-                            <h3>Uncruise</h3>
-                            <a href="javascript:void(0)" target="_blank">
-                                Mobile Application
-                            </a>
-                            <p>This application enables users to book cruises and share reviews and community posts about their experiences.</p>
-                        </div>
-                    </div>
-                    <div class="project-box flex">
-                        <img src="assets/img/metaval-banner.jpg" alt="Project Image">
-                        <div class="project-info flex">
-                            <h3>Metaval</h3>
-                            <a href="https://www.metaval.com" target="_blank">
-                                E-commerce Website
-                            </a>
-                            <p>This application serves as an e-commerce platform specializing in the procurement of industrial supplies.</p>
-                        </div>
-                    </div>
-                    <div class="project-box flex">
-                        <img src="assets/img/transport-coyoacan.jpg" alt="Project Image">
-                        <div class="project-info flex">
-                            <h3>Coyoacan Transport</h3>
-                            <a href="https://play.google.com/store/apps/details?id=com.mobile.serviciosCoyoacanUser&pcampaignid=web_share" target="_blank">
-                                Mobile Application
-                            </a>
-                            <p>This application facilitates the booking of car rides from leading platforms such as booking.com and transferz.com.</p>
-                        </div>
-                    </div>
-                    <div class="project-box flex">
-                        <img src="assets/img/hoofboot-banner.jpg" alt="Project Image">
-                        <div class="project-info flex">
-                            <h3>Hoof-Boot Academy</h3>
-                            <a href="https://play.google.com/store/apps/details?id=com.academy.hoofboot&pcampaignid=web_share" target="_blank">
-                                Mobile Application
-                            </a>
-                            <p>This application is an e-commerce platform tailored for purchasing horse food, equipment, and accessories.</p>
-                        </div>
-                    </div>
-                    <div class="project-box flex">
-                        <img src="assets/img/coyoacan-driver.jpg" alt="Project Image">
-                        <div class="project-info flex">
-                            <h3>Coyoacan Driver</h3>
-                            <a href="https://play.google.com/store/apps/details?id=com.mobile.servicios_coyoacan_driver&pcampaignid=web_share" target="_blank">
-                                Mobile Application
-                            </a>
-                            <p>This application serves as a comprehensive platform designed to efficiently manage car ride bookings specifically for drivers.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section>
-            <div id="blogs" class="container blog-section flex">
-                <div class="heading">
-                    <h2 class="heading-title">Blogs</h2>
-                    <p>Welcome to my blog! Dive into a collection of articles covering the world of web development and technology. Explore my recent posts below, where I share insights, tutorials, and discoveries in the realm of coding, frameworks, and backend development. Let's explore the ever-evolving world of web development together!</p>
-                    <div class="heading-line"></div>
-                </div>
-                <div class="blog-list flex">
-                    <div class="blog-box flex">
-                        <img class="blog-img" src="assets/img/api-development.jpg" alt="Blog Image">
-                        <div class="blog-info flex">
-                            <h3><a href="javascript:void(0)">5 Common Mistakes to Avoid When Developing APIs</a></h3>
-                            <p>Learn to avoid common pitfalls in API development and improve the reliability and usability of your applications.</p>
-                        </div>
-                        <div class="blog-footer flex">
-                            <div class="post-author">
-                                <a href="javascript:void(0)" class="author-info flex">
-                                    <img src="assets/img/about-img.png" alt="Author Image" class="avatar">
-                                    <span class="author">Shekhar Pandey</span>
-                                </a>
-                            </div>
-                            <div class="post-date">
-                                <i class="fa-regular fa-clock"></i> 15 Dec, 2023
-                            </div>
-                        </div>
-                    </div>
-                    <div class="blog-box flex">
-                        <img class="blog-img" src="assets/img/web-development.jpg" alt="Blog Image">
-                        <div class="blog-info flex">
-                            <h3><a href="javascript:void(0)">How to Use ReactJS to Build a Modern Web Application</a>
-                            </h3>
-                            <p>Get a step-by-step guide on building a modern web application using ReactJS, a popular JavaScript library nowadays.</p>
-                        </div>
-                        <div class="blog-footer flex">
-                            <div class="post-author">
-                                <a href="javascript:void(0)" class="author-info flex">
-                                    <img src="assets/img/about-img.png" alt="Author Image" class="avatar">
-                                    <span class="author">Shekhar Pandey</span>
-                                </a>
-                            </div>
-                            <div class="post-date">
-                                <i class="fa-regular fa-clock"></i> 15 Dec, 2023
-                            </div>
-                        </div>
-                    </div>
-                    <div class="blog-box flex">
-                        <img class="blog-img" src="assets/img/aws.jpg" alt="Blog Image">
-                        <div class="blog-info flex">
-                            <h3><a href="javascript:void(0)">Hosting your Web Application with AWS & S3 Bucket</a></h3>
-                            <p>Learn how hosting your web application on AWS with S3, enables seamless scalability and maintaining optimal performance.</p>
-                        </div>
-                        <div class="blog-footer flex">
-                            <div class="post-author">
-                                <a href="javascript:void(0)" class="author-info flex">
-                                    <img src="assets/img/about-img.png" alt="Author Image" class="avatar">
-                                    <span class="author">Shekhar Pandey</span>
-                                </a>
-                            </div>
-                            <div class="post-date">
-                                <i class="fa-regular fa-clock"></i> 15 Dec, 2023
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section>
-            <div id="contact" class="container contact-section flex">
-                <div class="contact-form">
-                    <h2 class="heading-title">Contact Me</h2>
-                    <form id="contact-form" action="#" method="post" autocomplete="off">
-                        <div class="form-group">
-                            <input type="text" id="name" name="name" required>
-                            <label for="name">Name</label>
-                        </div>
-                        <div class="form-group">
-                            <input type="email" id="email" name="email" required>
-                            <label for="email">Email</label>
-                        </div>
-                        <div class="form-group">
-                            <textarea id="message" name="message" rows="5" required></textarea>
-                            <label for="message">Message</label>
-                        </div>
-                        <button type="submit" class="primary-button">
-                            Submit
-                        </button>
-                    </form>
-                </div>
-                <div class="contact-desc">
-                    <h2 class="heading-title">Get in Touch</h2>
-                    <p>Hello, my name is Shekhar Pandey, and I am a Software Developer. I am passionate about developing and always strive to provide high-quality work to my clients.</p>
-                    <p>Thank you for visiting my website, and I look forward to hearing from you soon!</p>
-                    <p>If you are interested in working together or have any questions, please don't hesitate to reach out to me using the contact form above.</p>
-                    <div class="contact-info">
-                        <ul>
-                            <li>
-                                <i class="fa-solid fa-location-dot"></i>
-                                <a href="javascript:void(0)" class="hover-link">Noida, Uttar Pradesh</a>
-                            </li>
-                            <li>
-                                <i class="fa-solid fa-phone-volume"></i>
-                                <a href="tel:+918392947045" class="hover-link">+918392947045</a>
-                            </li>
-                            <li>
-                                <i class="fa-solid fa-envelope"></i>
-                                <a href="mailto:pandeyshekhar47@gmail.com" class="hover-link">pandeyshekhar47@gmail.com</a>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="socials">
-                        <ul class="flex">
-                            <li>
-                                <a href="https://www.linkedin.com/in/webdevshekhar" target="_blank">
-                                    <i class="fa-brands fa-linkedin-in"></i>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://x.com/pandeyshekhar47" target="_blank">
-                                    <i class="fa-brands fa-x-twitter"></i>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://www.instagram.com/pandeyshekhart" target="_blank">
-                                    <i class="fa-brands fa-instagram"></i>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://www.facebook.com/share/1Amn8zw1vxAtRUv2/?mibextid=qi2Omg" target="_blank">
-                                    <i class="fa-brands fa-facebook"></i>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://wa.me/+918392947045" target="_blank">
-                                    <i class="fa-brands fa-whatsapp"></i>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container footer flex">
-            <p class="footer-text">&copy; Designed & Developed by <span><strong>Shekhar Devendra Pandey</strong></span></p>
+        <!-- Desktop Theme Switcher & CTA -->
+        <div class="hidden md:flex items-center gap-3">
+          <div class="theme-switcher" role="group" aria-label="Theme preference">
+            <button type="button" class="theme-btn" data-theme-choice="system" aria-pressed="true"
+              title="Follow system theme">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span>System</span>
+            </button>
+            <button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="false" title="Light theme">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+              </svg>
+              <span>Light</span>
+            </button>
+            <button type="button" class="theme-btn" data-theme-choice="dark" aria-pressed="false" title="Dark theme">
+              <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+              </svg>
+              <span>Dark</span>
+            </button>
+          </div>
         </div>
-        <div class="loader"></div>
-    </footer>
 
-    <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
-    <script src="https://kit.fontawesome.com/5b8144857c.js" crossorigin="anonymous"></script>
-    <script src="assets/js/script.js"></script>
+        <!-- Mobile Controls -->
+        <div class="flex md:hidden items-center gap-2">
+          <button id="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu"
+            aria-label="Toggle navigation menu"
+            class="inline-flex items-center justify-center w-10 h-10 rounded-full text-[#1d1d1f] dark:text-[#f5f5f7] hover:bg-black/5 dark:hover:bg-white/10 transition-colors">
+            <svg id="menu-icon-open" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+              stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+              stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobile-menu"
+      class="hidden md:hidden border-t border-black/10 dark:border-white/10 bg-white/85 dark:bg-[#101218]/85 backdrop-blur-xl">
+      <div class="max-w-6xl mx-auto px-5 py-5 space-y-4">
+        <nav aria-label="Mobile Navigation" class="flex flex-col space-y-1">
+          <a href="#about"
+            class="px-3 py-2.5 rounded-xl text-base font-medium text-[#1d1d1f] dark:text-[#f5f5f7] hover:bg-black/5 dark:hover:bg-white/10 transition-colors">About</a>
+          <a href="#stack"
+            class="px-3 py-2.5 rounded-xl text-base font-medium text-[#1d1d1f] dark:text-[#f5f5f7] hover:bg-black/5 dark:hover:bg-white/10 transition-colors">Tech
+            Stack</a>
+          <a href="#projects"
+            class="px-3 py-2.5 rounded-xl text-base font-medium text-[#1d1d1f] dark:text-[#f5f5f7] hover:bg-black/5 dark:hover:bg-white/10 transition-colors">Projects</a>
+          <a href="#services"
+            class="px-3 py-2.5 rounded-xl text-base font-medium text-[#1d1d1f] dark:text-[#f5f5f7] hover:bg-black/5 dark:hover:bg-white/10 transition-colors">Services</a>
+          <a href="#contact"
+            class="px-3 py-2.5 rounded-xl text-base font-medium text-[#1d1d1f] dark:text-[#f5f5f7] hover:bg-black/5 dark:hover:bg-white/10 transition-colors">Contact</a>
+        </nav>
+
+        <div class="pt-3 border-t border-black/10 dark:border-white/10 flex items-center justify-between">
+          <span class="text-xs font-medium text-[#6e6e73] dark:text-[#a1a1a6]">Appearance</span>
+          <div class="theme-switcher" role="group" aria-label="Mobile theme preference">
+            <button type="button" class="theme-btn" data-theme-choice="system" aria-pressed="true">System</button>
+            <button type="button" class="theme-btn" data-theme-choice="light" aria-pressed="false">Light</button>
+            <button type="button" class="theme-btn" data-theme-choice="dark" aria-pressed="false">Dark</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         1. HOME / HERO SECTION
+         ==================================================================== -->
+    <section id="home" class="ambient-canvas pt-32 pb-20 sm:pt-40 sm:pb-28 lg:pt-44 lg:pb-32">
+      <div class="ambient-backdrop" aria-hidden="true"></div>
+      <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="max-w-3xl">
+          <div
+            class="liquid-glass-subtle inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-medium text-[#1d1d1f] dark:text-[#f5f5f7] mb-8">
+            <span class="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true"></span>
+            <span>Available for full-time roles &amp; select projects</span>
+          </div>
+
+          <h1
+            class="text-4xl sm:text-6xl lg:text-[4.25rem] font-bold tracking-[-0.03em] leading-[1.06] text-[#1d1d1f] dark:text-[#f5f5f7] mb-6">
+            Full Stack Software Engineer building scalable systems and refined web apps.
+          </h1>
+
+          <p class="text-lg sm:text-xl text-[#5e5e64] dark:text-[#a1a1aa] leading-relaxed max-w-2xl mb-10">
+            I'm Shekhar Pandey, a Full Stack Software Engineer with ~5 years of experience based in Delhi, India. I
+            design and ship production backends and web applications using the MERN stack, React, Next.js, NestJS, and
+            Laravel.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4 mb-14">
+            <a href="#projects"
+              class="inline-flex items-center justify-center px-7 py-3.5 rounded-full text-sm font-semibold bg-[#1d1d1f] text-white dark:bg-[#f5f5f7] dark:text-[#1d1d1f] shadow-sm hover:opacity-90 transition-opacity">
+              View Projects
+            </a>
+            <a href="#contact"
+              class="liquid-glass-subtle inline-flex items-center justify-center px-7 py-3.5 rounded-full text-sm font-semibold text-[#1d1d1f] dark:text-[#f5f5f7] hover:opacity-90 transition-opacity">
+              Get in Touch
+            </a>
+          </div>
+
+          <!-- Minimal Metadata Strip -->
+          <div class="pt-8 border-t border-black/10 dark:border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-6 text-sm">
+            <div>
+              <p class="text-xs uppercase tracking-wider text-[#6e6e73] dark:text-[#a1a1a6] mb-1">Current Focus</p>
+              <p class="font-medium text-[#1d1d1f] dark:text-[#f5f5f7]">MERN, Next.js, NestJS &amp; Laravel</p>
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-wider text-[#6e6e73] dark:text-[#a1a1a6] mb-1">Location</p>
+              <p class="font-medium text-[#1d1d1f] dark:text-[#f5f5f7]">Delhi, India (Remote &amp; Onsite)</p>
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-wider text-[#6e6e73] dark:text-[#a1a1a6] mb-1">Profiles</p>
+              <div class="flex items-center gap-4 font-medium">
+                <a href="https://github.com/shekharspandey" target="_blank" rel="noopener noreferrer"
+                  class="text-[#0066cc] dark:text-[#2997ff] hover:underline">GitHub</a>
+                <a href="https://linkedin.com/in/shekharspandey" target="_blank" rel="noopener noreferrer"
+                  class="text-[#0066cc] dark:text-[#2997ff] hover:underline">LinkedIn</a>
+                <a href="mailto:pandeyshekhar47@gmail.com"
+                  class="text-[#0066cc] dark:text-[#2997ff] hover:underline">Email</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         2. ABOUT & EXPERIENCE SECTION
+         ==================================================================== -->
+    <section id="about"
+      class="py-20 sm:py-28 bg-[#f5f5f7] dark:bg-[#111113] border-y border-black/5 dark:border-white/10">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <!-- Left: Introduction -->
+          <div class="lg:col-span-6 reveal">
+            <p class="text-xs font-semibold uppercase tracking-widest text-[#0066cc] dark:text-[#2997ff] mb-3">About</p>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#1d1d1f] dark:text-[#f5f5f7] mb-6">
+              Engineering dependable systems with ~5 years of production experience.
+            </h2>
+
+            <div class="space-y-4 text-base text-[#6e6e73] dark:text-[#a1a1a6] leading-relaxed">
+              <p>
+                Over the past five years, I have designed, built, and maintained full-stack web applications and backend
+                services—from early-stage product builds to large-scale monolithic and API-driven architectures.
+              </p>
+              <p>
+                My core expertise spans the Laravel and PHP ecosystem alongside modern JavaScript and TypeScript stacks,
+                including React.js, Next.js, Node.js, Express.js, and NestJS. I focus on clean architecture, relational
+                and NoSQL database performance, Redis caching, automated testing, and maintainable codebases.
+              </p>
+              <p>
+                In my current role, I lead backend and full-stack delivery, design REST APIs consumed by web and mobile
+                clients, and mentor junior engineers—while actively exploring AI and LLM integrations in modern web
+                engineering.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Engineering Journey Timeline -->
+          <div class="lg:col-span-6 reveal">
+            <p class="text-xs font-semibold uppercase tracking-widest text-[#6e6e73] dark:text-[#a1a1a6] mb-6">
+              Experience</p>
+
+            <div class="space-y-6">
+              <!-- Role 1 -->
+              <article
+                class="surface-card rounded-2xl bg-white dark:bg-[#1c1c1e] p-6 border border-black/5 dark:border-white/10">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <h3 class="text-lg font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]">Senior Full Stack Developer</h3>
+                  <span
+                    class="text-xs font-medium px-2.5 py-1 rounded-full bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">Present</span>
+                </div>
+                <p class="text-sm font-medium text-[#0066cc] dark:text-[#2997ff] mb-3">Remote</p>
+                <p class="text-sm text-[#6e6e73] dark:text-[#a1a1a6] leading-relaxed">
+                  Leading the development of large-scale Laravel monolithic applications. Designing REST APIs utilized
+                  by mobile teams, implementing caching strategies with Redis, and mentoring junior engineers.
+                </p>
+              </article>
+
+              <!-- Role 2 -->
+              <article
+                class="surface-card rounded-2xl bg-white dark:bg-[#1c1c1e] p-6 border border-black/5 dark:border-white/10">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <h3 class="text-lg font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]">SDE 2</h3>
+                  <span
+                    class="text-xs font-medium px-2.5 py-1 rounded-full bg-[#f5f5f7] dark:bg-white/10 text-[#6e6e73] dark:text-[#a1a1a6]">2023
+                    – 2025</span>
+                </div>
+                <p class="text-sm font-medium text-[#1d1d1f] dark:text-[#f5f5f7] mb-3">Designoweb Technologies · Noida
+                </p>
+                <p class="text-sm text-[#6e6e73] dark:text-[#a1a1a6] leading-relaxed">
+                  Developed interactive web applications for a diverse client base. Integrated third-party APIs
+                  including Stripe, Twilio, and Algolia, and utilized Vue.js for reactive dashboard interfaces.
+                </p>
+              </article>
+
+              <!-- Role 3 -->
+              <article
+                class="surface-card rounded-2xl bg-white dark:bg-[#1c1c1e] p-6 border border-black/5 dark:border-white/10">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <h3 class="text-lg font-semibold text-[#1d1d1f] dark:text-[#f5f5f7]">SDE 1</h3>
+                  <span
+                    class="text-xs font-medium px-2.5 py-1 rounded-full bg-[#f5f5f7] dark:bg-white/10 text-[#6e6e73] dark:text-[#a1a1a6]">2022
+                    – 2023</span>
+                </div>
+                <p class="text-sm font-medium text-[#1d1d1f] dark:text-[#f5f5f7] mb-3">Designoweb Technologies · Noida
+                </p>
+                <p class="text-sm text-[#6e6e73] dark:text-[#a1a1a6] leading-relaxed">
+                  Built and maintained MVC frameworks in PHP, wrote extensive database migrations and unit tests using
+                  PHPUnit, and established modern version control practices.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. TECH STACK SECTION
+         ==================================================================== -->
+    <section id="stack" class="py-20 sm:py-28">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="max-w-2xl mb-14 reveal">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#0066cc] dark:text-[#2997ff] mb-3">Tech Stack
+          </p>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#1d1d1f] dark:text-[#f5f5f7] mb-4">
+            Technologies I work with.
+          </h2>
+          <p class="text-base text-[#6e6e73] dark:text-[#a1a1a6] leading-relaxed">
+            A focused toolkit spanning frontend interfaces, backend APIs, relational and NoSQL databases, and cloud
+            infrastructure.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+          <!-- Frontend -->
+          <div
+            class="surface-card rounded-2xl p-6 bg-[#f5f5f7] dark:bg-[#111113] border border-black/5 dark:border-white/10">
+            <h3 class="text-sm font-semibold uppercase tracking-wider text-[#1d1d1f] dark:text-[#f5f5f7] mb-4">Frontend
+            </h3>
+            <ul class="space-y-2.5 text-sm text-[#6e6e73] dark:text-[#a1a1a6]">
+              <li class="font-medium text-[#1d1d1f] dark:text-[#f5f5f7]">React.js</li>
+              <li class="font-medium text-[#1d1d1f] dark:text-[#f5f5f7]">Next.js</li>
+              <li>JavaScript (ES6+)</li>
+              <li>Vue.js</li>
+              <li>React Native</li>
+            </ul>
+          </div>
+
+          <!-- Backend -->
+          <div
+            class="surface-card rounded-2xl p-6 bg-[#f5f5f7] dark:bg-[#111113] border border-black/5 dark:border-white/10">
+            <h3 class="text-sm font-semibold uppercase tracking-wider text-[#1d1d1f] dark:text-[#f5f5f7] mb-4">Backend
+            </h3>
+            <ul class="space-y-2.5 text-sm text-[#6e6e73] dark:text-[#a1a1a6]">
+              <li class="font-medium text-[#1d1d1f] dark:text-[#f5f5f7]">Node.js &amp; Express.js</li>
+              <li class="font-medium text-[#1d1d1f] dark:text-[#f5f5f7]">NestJS</li>
+              <li class="font-medium text-[#1d1d1f] dark:text-[#f5f5f7]">Laravel &amp; PHP</li>
+              <li>CodeIgniter</li>
+              <li>Python</li>
+            </ul>
+          </div>
+
+          <!-- Databases -->
+          <div
+            class="surface-card rounded-2xl p-6 bg-[#f5f5f7] dark:bg-[#111113] border border-black/5 dark:border-white/10">
+            <h3 class="text-sm font-semibold uppercase tracking-wider text-[#1d1d1f] dark:text-[#f5f5f7] mb-4">Databases
+              &amp; Cache</h3>
+            <ul class="space-y-2.5 text-sm text-[#6e6e73] dark:text-[#a1a1a6]">
+              <li class="font-medium text-[#1d1d1f] dark:text-[#f5f5f7]">MongoDB</li>
+              <li class="font-medium text-[#1d1d1f] dark:text-[#f5f5f7]">MySQL</li>
+              <li class="font-medium text-[#1d1d1f] dark:text-[#f5f5f7]">PostgreSQL</li>
+              <li>Redis</li>
+              <li>Memcached</li>
+            </ul>
+          </div>
+
+          <!-- Infrastructure & Tools -->
+          <div
+            class="surface-card rounded-2xl p-6 bg-[#f5f5f7] dark:bg-[#111113] border border-black/5 dark:border-white/10">
+            <h3 class="text-sm font-semibold uppercase tracking-wider text-[#1d1d1f] dark:text-[#f5f5f7] mb-4">Infra
+              &amp; Integrations</h3>
+            <ul class="space-y-2.5 text-sm text-[#6e6e73] dark:text-[#a1a1a6]">
+              <li>AWS</li>
+              <li>WebSockets</li>
+              <li>RESTful &amp; GraphQL APIs</li>
+              <li>Stripe, Twilio &amp; Algolia</li>
+              <li>PHPUnit &amp; Git</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Currently Exploring (selective Liquid Glass accent bar) -->
+        <div
+          class="mt-8 liquid-glass rounded-2xl p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 reveal">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-[#0066cc] dark:text-[#2997ff] mb-1">Currently
+              Exploring</p>
+            <p class="text-sm text-[#6e6e73] dark:text-[#a1a1a6]">
+              Exploring LLM API integrations, AI-assisted engineering workflows, and practical AI tooling for web
+              applications.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <span
+              class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-[#1c1c1e] text-[#1d1d1f] dark:text-[#f5f5f7] border border-black/5 dark:border-white/10">AI
+              &amp; LLM Integrations</span>
+            <span
+              class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-[#1c1c1e] text-[#1d1d1f] dark:text-[#f5f5f7] border border-black/5 dark:border-white/10">Modern
+              AI Workflows</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. PROJECTS SECTION
+         ==================================================================== -->
+    <section id="projects"
+      class="ambient-canvas py-20 sm:py-28 bg-[#eef0f4]/80 dark:bg-[#101218] border-y border-black/5 dark:border-white/10">
+      <div class="ambient-backdrop" aria-hidden="true"></div>
+      <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="max-w-2xl mb-14 reveal">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#0066cc] dark:text-[#2997ff] mb-3">Projects
+          </p>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#1d1d1f] dark:text-[#f5f5f7] mb-3">
+            Selected Work.
+          </h2>
+          <p class="text-base text-[#5e5e64] dark:text-[#a1a1aa] leading-relaxed">
+            Production websites, web platforms, and mobile applications shipped for clients and teams.
+          </p>
+        </div>
+
+        <!-- Websites & Web Apps -->
+        <div class="mb-16">
+          <div class="flex items-center justify-between gap-4 mb-6 reveal">
+            <h3 class="text-sm font-semibold uppercase tracking-wider text-[#5e5e64] dark:text-[#a1a1aa]">
+              Websites &amp; Web Apps
+            </h3>
+            <span class="text-xs font-medium text-[#5e5e64] dark:text-[#a1a1aa]">8 Projects</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Ecclesia Ministry -->
+            <article class="liquid-glass liquid-glass-interactive rounded-3xl overflow-hidden flex flex-col reveal">
+              <div
+                class="px-4 py-2.5 flex items-center justify-between border-b border-black/5 dark:border-white/10 bg-white/40 dark:bg-white/[0.03]">
+                <div class="flex items-center gap-1.5" aria-hidden="true">
+                  <span class="w-2.5 h-2.5 rounded-full bg-black/15 dark:bg-white/20"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-black/15 dark:bg-white/20"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-black/15 dark:bg-white/20"></span>
+                </div>
+                <span
+                  class="text-[11px] font-medium text-[#5e5e64] dark:text-[#a1a1aa] truncate max-w-[14rem]">ecclesiaministry.com</span>
+                <span class="w-8" aria-hidden="true"></span>
+              </div>
+              <div class="preview-frame-wrap">
+                <div data-preview-skeleton class="preview-skeleton" aria-hidden="true"></div>
+                <iframe data-lazy-iframe data-src="https://www.ecclesiaministry.com/"
+                  title="Mini preview of Ecclesia Ministry"
+                  sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+                  class="preview-iframe-mini"></iframe>
+                <div data-preview-fallback class="preview-fallback hidden">
+                  <span
+                    class="liquid-glass-subtle px-3 py-1 rounded-full text-[11px] font-medium text-[#5e5e64] dark:text-[#a1a1aa] mb-2.5">ecclesiaministry.com</span>
+                  <p class="text-base font-semibold text-[#1d1d1f] dark:text-[#f5f5f7] mb-3">Ecclesia Ministry</p>
+                  <a href="https://www.ecclesiaministry.com/" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#1d1d1f] text-white dark:bg-[#f5f5f7] dark:text-[#1d1d1f] hover:opacity-90 transition-opacity">
+                    <span>Visit Live Site</span>
+                  </a>
+                </div>
+              </div>
+              <div class="p-6 sm:p-7 flex flex-col flex-grow">
+                <p class="text-xs font-semibold uppercase tracking-widest text-[#0066cc] dark:text-[#2997ff] mb-1.5">Web
+                  Application</p>
+                <h4 class="text-xl font-bold tracking-tight text-[#1d1d1f] dark:text-[#f5f5f7] mb-2.5">Ecclesia Ministry
+                </h4>
+                <p class="text-sm text-[#5e5e64] dark:text-[#a1a1aa] leading-relaxed mb-5 flex-grow">
+                  Faith-based ministry and community outreach portal presenting organizational branches, leadership, and
+                  ministry updates.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-6">
+                  <span
+                    class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">HTML5</span>
+                  <span
+                    class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">CSS3</span>
+                  <span
+                    class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">JavaScript</span>
+                </div>
+                <div>
+                  <a href="https://www.ecclesiaministry.com/" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-[#1d1d1f] text-white dark:bg-[#f5f5f7] dark:text-[#1d1d1f] hover:opacity-90 transition-opacity">
+                    <span>Visit Live Site</span>
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                      aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+            <!-- Christian Gift Store -->
+            <article class="liquid-glass liquid-glass-interactive rounded-3xl overflow-hidden flex flex-col reveal">
+              <div
+                class="px-4 py-2.5 flex items-center justify-between border-b border-black/5 dark:border-white/10 bg-white/40 dark:bg-white/[0.03]">
+                <div class="flex items-center gap-1.5" aria-hidden="true">
+                  <span class="w-2.5 h-2.5 rounded-full bg-black/15 dark:bg-white/20"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-black/15 dark:bg-white/20"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-black/15 dark:bg-white/20"></span>
+                </div>
+                <span
+                  class="text-[11px] font-medium text-[#5e5e64] dark:text-[#a1a1aa] truncate max-w-[14rem]">christiangiftstore.in</span>
+                <span class="w-8" aria-hidden="true"></span>
+              </div>
+              <div class="preview-frame-wrap">
+                <div data-preview-skeleton class="preview-skeleton" aria-hidden="true"></div>
+                <iframe data-lazy-iframe data-src="https://christiangiftstore.in/"
+                  title="Mini preview of Christian Gift Store"
+                  sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+                  class="preview-iframe-mini"></iframe>
+                <div data-preview-fallback class="preview-fallback hidden">
+                  <span
+                    class="liquid-glass-subtle px-3 py-1 rounded-full text-[11px] font-medium text-[#5e5e64] dark:text-[#a1a1aa] mb-2.5">christiangiftstore.in</span>
+                  <p class="text-base font-semibold text-[#1d1d1f] dark:text-[#f5f5f7] mb-3">Christian Gift Store</p>
+                  <a href="https://christiangiftstore.in/" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#1d1d1f] text-white dark:bg-[#f5f5f7] dark:text-[#1d1d1f] hover:opacity-90 transition-opacity">
+                    <span>Visit Live Site</span>
+                  </a>
+                </div>
+              </div>
+              <div class="p-6 sm:p-7 flex flex-col flex-grow">
+                <p class="text-xs font-semibold uppercase tracking-widest text-[#0066cc] dark:text-[#2997ff] mb-1.5">
+                  E-Commerce Web App</p>
+                <h4 class="text-xl font-bold tracking-tight text-[#1d1d1f] dark:text-[#f5f5f7] mb-2.5">Christian Gift
+                  Store</h4>
+                <p class="text-sm text-[#5e5e64] dark:text-[#a1a1aa] leading-relaxed mb-5 flex-grow">
+                  Online e-commerce storefront in India for faith-inspired merchandise, regional-language Bibles, home
+                  decor, and apparel.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-6">
+                  <span
+                    class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">E-Commerce</span>
+                  <span
+                    class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">HTML5</span>
+                  <span
+                    class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">JavaScript</span>
+                </div>
+                <div>
+                  <a href="https://christiangiftstore.in/" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-[#1d1d1f] text-white dark:bg-[#f5f5f7] dark:text-[#1d1d1f] hover:opacity-90 transition-opacity">
+                    <span>Visit Live Site</span>
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                      aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+            <!-- Servicios Coyoacán -->
+            <article class="liquid-glass liquid-glass-interactive rounded-3xl overflow-hidden flex flex-col reveal">
+              <div
+                class="px-4 py-2.5 flex items-center justify-between border-b border-black/5 dark:border-white/10 bg-white/40 dark:bg-white/[0.03]">
+                <div class="flex items-center gap-1.5" aria-hidden="true">
+                  <span class="w-2.5 h-2.5 rounded-full bg-black/15 dark:bg-white/20"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-black/15 dark:bg-white/20"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-black/15 dark:bg-white/20"></span>
+                </div>
+                <span
+                  class="text-[11px] font-medium text-[#5e5e64] dark:text-[#a1a1aa] truncate max-w-[14rem]">servicioscoyoacan.com</span>
+                <span class="w-8" aria-hidden="true"></span>
+              </div>
+              <div class="preview-frame-wrap">
+                <div class="preview-fallback">
+                  <span
+                    class="liquid-glass-subtle px-3 py-1 rounded-full text-[11px] font-medium text-[#5e5e64] dark:text-[#a1a1aa] mb-2.5">servicioscoyoacan.com</span>
+                  <p class="text-sm font-semibold text-[#1d1d1f] dark:text-[#f5f5f7] mb-1">Servicios Coyoacán</p>
+                  <p class="text-xs text-[#5e5e64] dark:text-[#a1a1aa] mb-4 max-w-xs">Direct preview restricted by site
+                    security policy. Open the live site in a new tab.</p>
+                  <a href="https://servicioscoyoacan.com/en/" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#1d1d1f] text-white dark:bg-[#f5f5f7] dark:text-[#1d1d1f] hover:opacity-90 transition-opacity">
+                    <span>Visit Live Site</span>
+                  </a>
+                </div>
+              </div>
+              <div class="p-6 sm:p-7 flex flex-col flex-grow">
+                <p class="text-xs font-semibold uppercase tracking-widest text-[#0066cc] dark:text-[#2997ff] mb-1.5">Web
+                  Application</p>
+                <h4 class="text-xl font-bold tracking-tight text-[#1d1d1f] dark:text-[#f5f5f7] mb-2.5">Servicios
+                  Coyoacán</h4>
+                <p class="text-sm text-[#5e5e64] dark:text-[#a1a1aa] leading-relaxed mb-5 flex-grow">
+                  International ground transportation and private airport transfer platform offering fleet selection,
+                  chauffeur bookings, and corporate travel.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-6">
+                  <span
+                    class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">Web
+                    Platform</span>
+                  <span
+                    class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">Booking
+                    System</span>
+                  <span
+                    class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">Multilingual
+                    UI</span>
+                </div>
+                <div>
+                  <a href="https://servicioscoyoacan.com/en/" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-[#1d1d1f] text-white dark:bg-[#f5f5f7] dark:text-[#1d1d1f] hover:opacity-90 transition-opacity">
+                    <span>Visit Live Site</span>
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                      aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+            <!-- Pharmatop -->
+            <article class="liquid-glass liquid-glass-interactive rounded-3xl overflow-hidden flex flex-col reveal">
+              <div
+                class="px-4 py-2.5 flex items-center justify-between border-b border-black/5 dark:border-white/10 bg-white/40 dark:bg-white/[0.03]">
+                <div class="flex items-center gap-1.5" aria-hidden="true">
+                  <span class="w-2.5 h-2.5 rounded-full bg-black/15 dark:bg-white/20"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-black/15 dark:bg-white/20"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-black/15 dark:bg-white/20"></span>
+                </div>
+                <span
+                  class="text-[11px] font-medium text-[#5e5e64] dark:text-[#a1a1aa] truncate max-w-[14rem]">pharmatop.ai</span>
+                <span class="w-8" aria-hidden="true"></span>
+              </div>
+              <div class="preview-frame-wrap">
+                <div data-preview-skeleton class="preview-skeleton" aria-hidden="true"></div>
+                <iframe data-lazy-iframe data-src="https://pharmatop.ai/" title="Mini preview of Pharmatop"
+                  sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+                  class="preview-iframe-mini"></iframe>
+                <div data-preview-fallback class="preview-fallback hidden">
+                  <span
+                    class="liquid-glass-subtle px-3 py-1 rounded-full text-[11px] font-medium text-[#5e5e64] dark:text-[#a1a1aa] mb-2.5">pharmatop.ai</span>
+                  <p class="text-base font-semibold text-[#1d1d1f] dark:text-[#f5f5f7] mb-3">Pharmatop</p>
+                  <a href="https://pharmatop.ai/" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#1d1d1f] text-white dark:bg-[#f5f5f7] dark:text-[#1d1d1f] hover:opacity-90 transition-opacity">
+                    <span>Visit Live Site</span>
+                  </a>
+                </div>
+              </div>
+              <div class="p-6 sm:p-7 flex flex-col flex-grow">
+                <p class="text-xs font-semibold uppercase tracking-widest text-[#0066cc] dark:text-[#2997ff] mb-1.5">Web
+                  Application</p>
+                <h4 class="text-xl font-bold tracking-tight text-[#1d1d1f] dark:text-[#f5f5f7] mb-2.5">Pharmatop</h4>
+                <p class="text-sm text-[#5e5e64] dark:text-[#a1a1aa] leading-relaxed mb-5 flex-grow">
+                  Digital educational and professional upskilling platform for pharmaceutical and healthcare teams with
+                  structured courses and assessments.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-6">
+                  <span
+                    class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">Next.js</span>
+                  <span
+                    class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">React.js</span>
+                  <span
+                    class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">JavaScript</span>
+                </div>
+                <div>
+                  <a href="https://pharmatop.ai/" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-[#1d1d1f] text-white dark:bg-[#f5f5f7] dark:text-[#1d1d1f] hover:opacity-90 transition-opacity">
+                    <span>Visit Live Site</span>
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                      aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+            <!-- UnCruise -->
+            <article class="liquid-glass liquid-glass-interactive rounded-3xl overflow-hidden flex flex-col reveal">
+              <div
+                class="px-4 py-2.5 flex items-center justify-between border-b border-black/5 dark:border-white/10 bg-white/40 dark:bg-white/[0.03]">
+                <div class="flex items-center gap-1.5" aria-hidden="true">
+                  <span class="w-2.5 h-2.5 rounded-full bg-black/15 dark:bg-white/20"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-black/15 dark:bg-white/20"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-black/15 dark:bg-white/20"></span>
+                </div>
+                <span
+                  class="text-[11px] font-medium text-[#5e5e64] dark:text-[#a1a1aa] truncate max-w-[14rem]">uncruise.com</span>
+                <span class="w-8" aria-hidden="true"></span>
+              </div>
+              <div class="preview-frame-wrap">
+                <div class="preview-fallback">
+                  <span
+                    class="liquid-glass-subtle px-3 py-1 rounded-full text-[11px] font-medium text-[#5e5e64] dark:text-[#a1a1aa] mb-2.5">uncruise.com</span>
+                  <p class="text-sm font-semibold text-[#1d1d1f] dark:text-[#f5f5f7] mb-1">UnCruise</p>
+                  <p class="text-xs text-[#5e5e64] dark:text-[#a1a1aa] mb-4 max-w-xs">Iframe embedding blocked by
+                    X-Frame-Options / CSP. Open the live site in a new tab.</p>
+                  <a href="https://uncruise.com/" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#1d1d1f] text-white dark:bg-[#f5f5f7] dark:text-[#1d1d1f] hover:opacity-90 transition-opacity">
+                    <span>Visit Live Site</span>
+                  </a>
+                </div>
+              </div>
+              <div class="p-6 sm:p-7 flex flex-col flex-grow">
+                <p class="text-xs font-semibold uppercase tracking-widest text-[#0066cc] dark:text-[#2997ff] mb-1.5">
+                  Travel &amp; E-Commerce Web App</p>
+                <h4 class="text-xl font-bold tracking-tight text-[#1d1d1f] dark:text-[#f5f5f7] mb-2.5">UnCruise</h4>
+                <p class="text-sm text-[#5e5e64] dark:text-[#a1a1aa] leading-relaxed mb-5 flex-grow">
+                  All-inclusive small-ship adventure cruise platform showcasing expeditions across Alaska, Hawaii,
+                  Mexico, Costa Rica, and the Galápagos.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-6">
+                  <span
+                    class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">Shopify</span>
+                  <span
+                    class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">Bootstrap</span>
+                  <span
+                    class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">JavaScript</span>
+                </div>
+                <div>
+                  <a href="https://uncruise.com/" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-[#1d1d1f] text-white dark:bg-[#f5f5f7] dark:text-[#1d1d1f] hover:opacity-90 transition-opacity">
+                    <span>Visit Live Site</span>
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                      aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+            <!-- Mental Healthy -->
+            <article class="liquid-glass liquid-glass-interactive rounded-3xl overflow-hidden flex flex-col reveal">
+              <div
+                class="px-4 py-2.5 flex items-center justify-between border-b border-black/5 dark:border-white/10 bg-white/40 dark:bg-white/[0.03]">
+                <div class="flex items-center gap-1.5" aria-hidden="true">
+                  <span class="w-2.5 h-2.5 rounded-full bg-black/15 dark:bg-white/20"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-black/15 dark:bg-white/20"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-black/15 dark:bg-white/20"></span>
+                </div>
+                <span
+                  class="text-[11px] font-medium text-[#5e5e64] dark:text-[#a1a1aa] truncate max-w-[14rem]">mentalhealthy.ai</span>
+                <span class="w-8" aria-hidden="true"></span>
+              </div>
+              <div class="preview-frame-wrap">
+                <div class="preview-fallback">
+                  <span
+                    class="liquid-glass-subtle px-3 py-1 rounded-full text-[11px] font-medium text-[#5e5e64] dark:text-[#a1a1aa] mb-2.5">mentalhealthy.ai</span>
+                  <p class="text-sm font-semibold text-[#1d1d1f] dark:text-[#f5f5f7] mb-1">Mental Healthy</p>
+                  <p class="text-xs text-[#5e5e64] dark:text-[#a1a1aa] mb-4 max-w-xs">Iframe embedding blocked by
+                    X-Frame-Options: SAMEORIGIN. Open the live site in a new tab.</p>
+                  <a href="https://www.mentalhealthy.ai/" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#1d1d1f] text-white dark:bg-[#f5f5f7] dark:text-[#1d1d1f] hover:opacity-90 transition-opacity">
+                    <span>Visit Live Site</span>
+                  </a>
+                </div>
+              </div>
+              <div class="p-6 sm:p-7 flex flex-col flex-grow">
+                <p class="text-xs font-semibold uppercase tracking-widest text-[#0066cc] dark:text-[#2997ff] mb-1.5">Web
+                  Application</p>
+                <h4 class="text-xl font-bold tracking-tight text-[#1d1d1f] dark:text-[#f5f5f7] mb-2.5">Mental Healthy
+                </h4>
+                <p class="text-sm text-[#5e5e64] dark:text-[#a1a1aa] leading-relaxed mb-5 flex-grow">
+                  Mental health and emotional wellness web platform supporting self-screening tools, guided recovery
+                  programs, and progress tracking.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-6">
+                  <span
+                    class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">Web
+                    Platform</span>
+                  <span
+                    class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">Wellness
+                    SaaS</span>
+                  <span
+                    class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">Responsive
+                    UI</span>
+                </div>
+                <div>
+                  <a href="https://www.mentalhealthy.ai/" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-[#1d1d1f] text-white dark:bg-[#f5f5f7] dark:text-[#1d1d1f] hover:opacity-90 transition-opacity">
+                    <span>Visit Live Site</span>
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                      aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+            <!-- Hollywood Hair -->
+            <article class="liquid-glass liquid-glass-interactive rounded-3xl overflow-hidden flex flex-col reveal">
+              <div
+                class="px-4 py-2.5 flex items-center justify-between border-b border-black/5 dark:border-white/10 bg-white/40 dark:bg-white/[0.03]">
+                <div class="flex items-center gap-1.5" aria-hidden="true">
+                  <span class="w-2.5 h-2.5 rounded-full bg-black/15 dark:bg-white/20"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-black/15 dark:bg-white/20"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-black/15 dark:bg-white/20"></span>
+                </div>
+                <span
+                  class="text-[11px] font-medium text-[#5e5e64] dark:text-[#a1a1aa] truncate max-w-[14rem]">hollywoodhair.co.uk</span>
+                <span class="w-8" aria-hidden="true"></span>
+              </div>
+              <div class="preview-frame-wrap">
+                <div class="preview-fallback">
+                  <span
+                    class="liquid-glass-subtle px-3 py-1 rounded-full text-[11px] font-medium text-[#5e5e64] dark:text-[#a1a1aa] mb-2.5">hollywoodhair.co.uk</span>
+                  <p class="text-sm font-semibold text-[#1d1d1f] dark:text-[#f5f5f7] mb-1">Hollywood Hair</p>
+                  <p class="text-xs text-[#5e5e64] dark:text-[#a1a1aa] mb-4 max-w-xs">Iframe embedding blocked by
+                    X-Frame-Options / CSP. Open the live site in a new tab.</p>
+                  <a href="https://hollywoodhair.co.uk/" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#1d1d1f] text-white dark:bg-[#f5f5f7] dark:text-[#1d1d1f] hover:opacity-90 transition-opacity">
+                    <span>Visit Live Site</span>
+                  </a>
+                </div>
+              </div>
+              <div class="p-6 sm:p-7 flex flex-col flex-grow">
+                <p class="text-xs font-semibold uppercase tracking-widest text-[#0066cc] dark:text-[#2997ff] mb-1.5">
+                  E-Commerce Web App</p>
+                <h4 class="text-xl font-bold tracking-tight text-[#1d1d1f] dark:text-[#f5f5f7] mb-2.5">Hollywood Hair
+                </h4>
+                <p class="text-sm text-[#5e5e64] dark:text-[#a1a1aa] leading-relaxed mb-5 flex-grow">
+                  E-commerce storefront and salon service platform for professional hair care products, extensions, and
+                  thickening treatments.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-6">
+                  <span
+                    class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">Next.js</span>
+                  <span
+                    class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">Shopify</span>
+                  <span
+                    class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">Bootstrap</span>
+                </div>
+                <div>
+                  <a href="https://hollywoodhair.co.uk/" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-[#1d1d1f] text-white dark:bg-[#f5f5f7] dark:text-[#1d1d1f] hover:opacity-90 transition-opacity">
+                    <span>Visit Live Site</span>
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                      aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+            <!-- Metaval -->
+            <article class="liquid-glass liquid-glass-interactive rounded-3xl overflow-hidden flex flex-col reveal">
+              <div
+                class="px-4 py-2.5 flex items-center justify-between border-b border-black/5 dark:border-white/10 bg-white/40 dark:bg-white/[0.03]">
+                <div class="flex items-center gap-1.5" aria-hidden="true">
+                  <span class="w-2.5 h-2.5 rounded-full bg-black/15 dark:bg-white/20"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-black/15 dark:bg-white/20"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-black/15 dark:bg-white/20"></span>
+                </div>
+                <span
+                  class="text-[11px] font-medium text-[#5e5e64] dark:text-[#a1a1aa] truncate max-w-[14rem]">metaval.com</span>
+                <span class="w-8" aria-hidden="true"></span>
+              </div>
+              <div class="preview-frame-wrap">
+                <div data-preview-skeleton class="preview-skeleton" aria-hidden="true"></div>
+                <iframe data-lazy-iframe data-src="https://metaval.com/" title="Mini preview of Metaval"
+                  sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+                  class="preview-iframe-mini"></iframe>
+                <div data-preview-fallback class="preview-fallback hidden">
+                  <span
+                    class="liquid-glass-subtle px-3 py-1 rounded-full text-[11px] font-medium text-[#5e5e64] dark:text-[#a1a1aa] mb-2.5">metaval.com</span>
+                  <p class="text-base font-semibold text-[#1d1d1f] dark:text-[#f5f5f7] mb-3">Metaval</p>
+                  <a href="https://metaval.com/" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#1d1d1f] text-white dark:bg-[#f5f5f7] dark:text-[#1d1d1f] hover:opacity-90 transition-opacity">
+                    <span>Visit Live Site</span>
+                  </a>
+                </div>
+              </div>
+              <div class="p-6 sm:p-7 flex flex-col flex-grow">
+                <p class="text-xs font-semibold uppercase tracking-widest text-[#0066cc] dark:text-[#2997ff] mb-1.5">
+                  Corporate Web Platform</p>
+                <h4 class="text-xl font-bold tracking-tight text-[#1d1d1f] dark:text-[#f5f5f7] mb-2.5">Metaval</h4>
+                <p class="text-sm text-[#5e5e64] dark:text-[#a1a1aa] leading-relaxed mb-5 flex-grow">
+                  Industrial equipment and custom flow-system portal featuring precision-engineered valves and
+                  end-to-end manufacturing solutions.
+                </p>
+                <div class="flex flex-wrap gap-2 mb-6">
+                  <span
+                    class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">WordPress</span>
+                  <span
+                    class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">Elementor</span>
+                  <span
+                    class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">PHP</span>
+                </div>
+                <div>
+                  <a href="https://metaval.com/" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-[#1d1d1f] text-white dark:bg-[#f5f5f7] dark:text-[#1d1d1f] hover:opacity-90 transition-opacity">
+                    <span>Visit Live Site</span>
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                      aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Mobile Applications -->
+        <div>
+          <div class="flex items-center justify-between gap-4 mb-6 reveal">
+            <h3 class="text-sm font-semibold uppercase tracking-wider text-[#5e5e64] dark:text-[#a1a1aa]">
+              Mobile Apps
+            </h3>
+            <span class="text-xs font-medium text-[#5e5e64] dark:text-[#a1a1aa]">4 Apps</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Servicios Coyoacán User App -->
+            <article class="liquid-glass liquid-glass-interactive rounded-3xl p-6 sm:p-7 flex flex-col reveal">
+              <div class="flex items-center justify-between gap-4 mb-5">
+                <div class="flex items-center gap-3.5">
+                  <div data-app-icon-wrap
+                    class="relative w-12 h-12 rounded-2xl overflow-hidden bg-[#1d1d1f] text-white dark:bg-[#f5f5f7] dark:text-[#1d1d1f] flex items-center justify-center shadow-sm shrink-0 border border-black/10 dark:border-white/15">
+                    <div data-preview-skeleton class="preview-skeleton" aria-hidden="true"></div>
+                    <img data-project-preview data-project-key="servicioscoyoacan-app"
+                      src="https://play-lh.googleusercontent.com/NUl7beUT-kgBVui3pc4QjLI5j8qnjJ1N52xTPc9k3iN94BopdbahZKQ07jwzLT5PsVZDc1KHH9PdxzHyuByJW8o=s0-br30"
+                      alt="Servicios Coyoacán User App app icon" width="48" height="48" loading="lazy" decoding="async"
+                      class="preview-img w-full h-full object-cover">
+                    <svg data-preview-fallback class="hidden w-6 h-6" fill="none" viewBox="0 0 24 24"
+                      stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs font-semibold uppercase tracking-widest text-[#0066cc] dark:text-[#2997ff]">Mobile
+                      App · Android</p>
+                    <h4 class="text-lg font-bold tracking-tight text-[#1d1d1f] dark:text-[#f5f5f7]">Servicios Coyoacán
+                      User App</h4>
+                  </div>
+                </div>
+                <span
+                  class="liquid-glass-subtle px-2.5 py-1 rounded-full text-[11px] font-medium text-[#5e5e64] dark:text-[#a1a1aa] shrink-0">Google
+                  Play</span>
+              </div>
+              <p class="text-sm text-[#5e5e64] dark:text-[#a1a1aa] leading-relaxed mb-5 flex-grow">
+                Passenger mobile app for booking private airport transfers, chauffeur rides, and managing travel
+                reservations on Android.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span
+                  class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">Android</span>
+                <span
+                  class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">Mobile
+                  App</span>
+                <span
+                  class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">REST
+                  APIs</span>
+              </div>
+              <div>
+                <a href="https://play.google.com/store/apps/details?id=com.mobile.serviciosCoyoacanUser" target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-[#1d1d1f] text-white dark:bg-[#f5f5f7] dark:text-[#1d1d1f] hover:opacity-90 transition-opacity">
+                  <span>Open in Play Store</span>
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                    aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+            <!-- Mental Healthy -->
+            <article class="liquid-glass liquid-glass-interactive rounded-3xl p-6 sm:p-7 flex flex-col reveal">
+              <div class="flex items-center justify-between gap-4 mb-5">
+                <div class="flex items-center gap-3.5">
+                  <div data-app-icon-wrap
+                    class="relative w-12 h-12 rounded-2xl overflow-hidden bg-[#1d1d1f] text-white dark:bg-[#f5f5f7] dark:text-[#1d1d1f] flex items-center justify-center shadow-sm shrink-0 border border-black/10 dark:border-white/15">
+                    <div data-preview-skeleton class="preview-skeleton" aria-hidden="true"></div>
+                    <img data-project-preview data-project-key="mentalhealthy-ios"
+                      src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d9/4f/6f/d94f6f73-83ed-fbdf-8f6c-4879f7fb7326/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/512x512bb.jpg"
+                      alt="Mental Healthy app icon" width="48" height="48" loading="lazy" decoding="async"
+                      class="preview-img w-full h-full object-cover">
+                    <svg data-preview-fallback class="hidden w-6 h-6" fill="none" viewBox="0 0 24 24"
+                      stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs font-semibold uppercase tracking-widest text-[#0066cc] dark:text-[#2997ff]">Mobile
+                      App · iOS</p>
+                    <h4 class="text-lg font-bold tracking-tight text-[#1d1d1f] dark:text-[#f5f5f7]">Mental Healthy</h4>
+                  </div>
+                </div>
+                <span
+                  class="liquid-glass-subtle px-2.5 py-1 rounded-full text-[11px] font-medium text-[#5e5e64] dark:text-[#a1a1aa] shrink-0">App
+                  Store</span>
+              </div>
+              <p class="text-sm text-[#5e5e64] dark:text-[#a1a1aa] leading-relaxed mb-5 flex-grow">
+                iOS mental health and wellness app featuring therapist-approved self-screening tools, guided recovery
+                programs, and daily mood tracking.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span
+                  class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">iOS</span>
+                <span
+                  class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">Mobile
+                  App</span>
+                <span
+                  class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">REST
+                  APIs</span>
+              </div>
+              <div>
+                <a href="https://apps.apple.com/us/app/mental-healthy/id6468797336" target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-[#1d1d1f] text-white dark:bg-[#f5f5f7] dark:text-[#1d1d1f] hover:opacity-90 transition-opacity">
+                  <span>Open in App Store</span>
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                    aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+            <!-- Hollywood Hair -->
+            <article class="liquid-glass liquid-glass-interactive rounded-3xl p-6 sm:p-7 flex flex-col reveal">
+              <div class="flex items-center justify-between gap-4 mb-5">
+                <div class="flex items-center gap-3.5">
+                  <div data-app-icon-wrap
+                    class="relative w-12 h-12 rounded-2xl overflow-hidden bg-[#1d1d1f] text-white dark:bg-[#f5f5f7] dark:text-[#1d1d1f] flex items-center justify-center shadow-sm shrink-0 border border-black/10 dark:border-white/15">
+                    <div data-preview-skeleton class="preview-skeleton" aria-hidden="true"></div>
+                    <img data-project-preview data-project-key="hollywoodhair-app"
+                      src="https://play-lh.googleusercontent.com/5jDfjxllh0PipUOJ4PNyDNM0xZsh9a-k3htbuJyc37yBcDOKTCLblbo1UrkNMmup8OryIfrGk_I3DcWX1Lkd=s0-br30"
+                      alt="Hollywood Hair app icon" width="48" height="48" loading="lazy" decoding="async"
+                      class="preview-img w-full h-full object-cover">
+                    <svg data-preview-fallback class="hidden w-6 h-6" fill="none" viewBox="0 0 24 24"
+                      stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs font-semibold uppercase tracking-widest text-[#0066cc] dark:text-[#2997ff]">Mobile
+                      App · Android</p>
+                    <h4 class="text-lg font-bold tracking-tight text-[#1d1d1f] dark:text-[#f5f5f7]">Hollywood Hair</h4>
+                  </div>
+                </div>
+                <span
+                  class="liquid-glass-subtle px-2.5 py-1 rounded-full text-[11px] font-medium text-[#5e5e64] dark:text-[#a1a1aa] shrink-0">Google
+                  Play</span>
+              </div>
+              <p class="text-sm text-[#5e5e64] dark:text-[#a1a1aa] leading-relaxed mb-5 flex-grow">
+                Android mobile shopping and salon companion app for browsing hair care products, extensions, and
+                managing orders.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span
+                  class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">Android</span>
+                <span
+                  class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">E-Commerce</span>
+                <span
+                  class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">Mobile
+                  App</span>
+              </div>
+              <div>
+                <a href="https://play.google.com/store/apps/details?id=com.mobile.hollywoodhairapp" target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-[#1d1d1f] text-white dark:bg-[#f5f5f7] dark:text-[#1d1d1f] hover:opacity-90 transition-opacity">
+                  <span>Open in Play Store</span>
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                    aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+            <!-- Tawid -->
+            <article class="liquid-glass liquid-glass-interactive rounded-3xl p-6 sm:p-7 flex flex-col reveal">
+              <div class="flex items-center justify-between gap-4 mb-5">
+                <div class="flex items-center gap-3.5">
+                  <div data-app-icon-wrap
+                    class="relative w-12 h-12 rounded-2xl overflow-hidden bg-[#1d1d1f] text-white dark:bg-[#f5f5f7] dark:text-[#1d1d1f] flex items-center justify-center shadow-sm shrink-0 border border-black/10 dark:border-white/15">
+                    <div data-preview-skeleton class="preview-skeleton" aria-hidden="true"></div>
+                    <img data-project-preview data-project-key="tawid-app"
+                      src="https://play-lh.googleusercontent.com/iZiRjU7xUs3NberqAffb63P41h1ejOWstbLpJL_TErwcEzfuTQb33jAiB1v1t7V11BJ_6MOOEw5mQ_lpiwqlCw=s0-br30"
+                      alt="Tawid app icon" width="48" height="48" loading="lazy" decoding="async"
+                      class="preview-img w-full h-full object-cover">
+                    <svg data-preview-fallback class="hidden w-6 h-6" fill="none" viewBox="0 0 24 24"
+                      stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p class="text-xs font-semibold uppercase tracking-widest text-[#0066cc] dark:text-[#2997ff]">Mobile
+                      App · Android</p>
+                    <h4 class="text-lg font-bold tracking-tight text-[#1d1d1f] dark:text-[#f5f5f7]">Tawid</h4>
+                  </div>
+                </div>
+                <span
+                  class="liquid-glass-subtle px-2.5 py-1 rounded-full text-[11px] font-medium text-[#5e5e64] dark:text-[#a1a1aa] shrink-0">Google
+                  Play</span>
+              </div>
+              <p class="text-sm text-[#5e5e64] dark:text-[#a1a1aa] leading-relaxed mb-5 flex-grow">
+                Travel utility app helping air passengers claim flight delay or cancellation compensation with ticket
+                uploads, digital signatures, and case tracking.
+              </p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span
+                  class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">Android</span>
+                <span
+                  class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">Mobile
+                  App</span>
+                <span
+                  class="px-3 py-1 rounded-full text-xs font-medium bg-[#f5f5f7] dark:bg-white/10 text-[#1d1d1f] dark:text-[#f5f5f7]">Document
+                  Workflow</span>
+              </div>
+              <div>
+                <a href="https://play.google.com/store/apps/details?id=com.app.tawid" target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold bg-[#1d1d1f] text-white dark:bg-[#f5f5f7] dark:text-[#1d1d1f] hover:opacity-90 transition-opacity">
+                  <span>Open in Play Store</span>
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                    aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. SERVICES SECTION
+         ==================================================================== -->
+    <section id="services" class="py-20 sm:py-28">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="max-w-2xl mb-14 reveal">
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#0066cc] dark:text-[#2997ff] mb-3">Services
+          </p>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#1d1d1f] dark:text-[#f5f5f7] mb-4">
+            How I can help.
+          </h2>
+          <p class="text-base text-[#6e6e73] dark:text-[#a1a1a6] leading-relaxed">
+            Practical engineering solutions tailored for reliability, maintainability, and speed.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+          <!-- Service 1: Web Development -->
+          <div
+            class="surface-card rounded-2xl p-7 bg-[#f5f5f7] dark:bg-[#111113] border border-black/5 dark:border-white/10 flex flex-col">
+            <div
+              class="w-10 h-10 rounded-xl bg-white dark:bg-[#1c1c1e] border border-black/5 dark:border-white/10 flex items-center justify-center text-[#0066cc] dark:text-[#2997ff] mb-5">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-[#1d1d1f] dark:text-[#f5f5f7] mb-2.5">Web Development</h3>
+            <p class="text-sm text-[#6e6e73] dark:text-[#a1a1a6] leading-relaxed mb-5">
+              Fast, responsive, and accessible websites and web platforms built with React, Next.js, Tailwind CSS,
+              Vue.js,
+              and Laravel.
+            </p>
+            <ul class="mt-auto space-y-2 text-xs text-[#6e6e73] dark:text-[#a1a1a6]">
+              <li>• Responsive interfaces &amp; landing pages</li>
+              <li>• E-commerce &amp; CMS-driven platforms</li>
+              <li>• Performance &amp; SEO optimization</li>
+            </ul>
+          </div>
+
+          <!-- Service 2: Backend & API Development -->
+          <div
+            class="surface-card rounded-2xl p-7 bg-[#f5f5f7] dark:bg-[#111113] border border-black/5 dark:border-white/10 flex flex-col">
+            <div
+              class="w-10 h-10 rounded-xl bg-white dark:bg-[#1c1c1e] border border-black/5 dark:border-white/10 flex items-center justify-center text-[#0066cc] dark:text-[#2997ff] mb-5">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-[#1d1d1f] dark:text-[#f5f5f7] mb-2.5">Backend &amp; API Development
+            </h3>
+            <p class="text-sm text-[#6e6e73] dark:text-[#a1a1a6] leading-relaxed mb-5">
+              Secure, scalable RESTful and GraphQL APIs with Node.js, NestJS, Laravel, Redis caching, and third-party
+              service integrations.
+            </p>
+            <ul class="mt-auto space-y-2 text-xs text-[#6e6e73] dark:text-[#a1a1a6]">
+              <li>• REST &amp; GraphQL API architecture</li>
+              <li>• Stripe, Twilio, Algolia &amp; AWS integrations</li>
+              <li>• Redis caching &amp; database optimization</li>
+            </ul>
+          </div>
+
+          <!-- Service 3: Application Development -->
+          <div
+            class="surface-card rounded-2xl p-7 bg-[#f5f5f7] dark:bg-[#111113] border border-black/5 dark:border-white/10 flex flex-col">
+            <div
+              class="w-10 h-10 rounded-xl bg-white dark:bg-[#1c1c1e] border border-black/5 dark:border-white/10 flex items-center justify-center text-[#0066cc] dark:text-[#2997ff] mb-5">
+              <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"
+                aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="text-lg font-semibold text-[#1d1d1f] dark:text-[#f5f5f7] mb-2.5">Application Development</h3>
+            <p class="text-sm text-[#6e6e73] dark:text-[#a1a1a6] leading-relaxed mb-5">
+              End-to-end web and mobile application engineering using the MERN stack, React Native, Next.js, and
+              cloud-backed architectures.
+            </p>
+            <ul class="mt-auto space-y-2 text-xs text-[#6e6e73] dark:text-[#a1a1a6]">
+              <li>• Full-stack SaaS &amp; custom applications</li>
+              <li>• Cross-platform mobile apps (React Native)</li>
+              <li>• Reactive dashboards &amp; internal tooling</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. CONTACT SECTION
+         ==================================================================== -->
+    <section id="contact"
+      class="ambient-canvas py-20 sm:py-28 bg-[#eef0f4]/80 dark:bg-[#101218] border-t border-black/5 dark:border-white/10">
+      <div class="ambient-backdrop" aria-hidden="true"></div>
+      <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <!-- Left: Contact Details & Social Links -->
+          <div class="lg:col-span-5 reveal">
+            <p class="text-xs font-semibold uppercase tracking-widest text-[#0066cc] dark:text-[#2997ff] mb-3">Contact
+            </p>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-[#1d1d1f] dark:text-[#f5f5f7] mb-4">
+              Let's work together.
+            </h2>
+            <p class="text-base text-[#6e6e73] dark:text-[#a1a1a6] leading-relaxed mb-8">
+              Whether you have a role in mind, a technical challenge to discuss, or a project to build, feel free to
+              reach out.
+            </p>
+
+            <!-- Direct Contact Info -->
+            <div class="space-y-4 mb-8 text-sm">
+              <a href="mailto:pandeyshekhar47@gmail.com"
+                class="flex items-center gap-3 text-[#1d1d1f] dark:text-[#f5f5f7] hover:text-[#0066cc] dark:hover:text-[#2997ff] transition-colors">
+                <svg class="w-4 h-4 text-[#6e6e73] dark:text-[#a1a1a6] shrink-0" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                <span class="font-medium">pandeyshekhar47@gmail.com</span>
+              </a>
+
+              <a href="tel:+918392947045"
+                class="flex items-center gap-3 text-[#1d1d1f] dark:text-[#f5f5f7] hover:text-[#0066cc] dark:hover:text-[#2997ff] transition-colors">
+                <svg class="w-4 h-4 text-[#6e6e73] dark:text-[#a1a1a6] shrink-0" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                <span class="font-medium">+91 8392947045</span>
+              </a>
+
+              <div class="flex items-center gap-3 text-[#6e6e73] dark:text-[#a1a1a6]">
+                <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"
+                  aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span>Delhi, India</span>
+              </div>
+            </div>
+
+            <!-- Social Links -->
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-[#6e6e73] dark:text-[#a1a1a6] mb-3.5">
+                Connect</p>
+              <div class="flex flex-wrap gap-2.5">
+                <a href="https://github.com/shekharspandey" target="_blank" rel="noopener noreferrer"
+                  aria-label="GitHub profile"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-medium bg-white dark:bg-[#1c1c1e] text-[#1d1d1f] dark:text-[#f5f5f7] border border-black/10 dark:border-white/10 hover:border-black/25 dark:hover:border-white/25 transition-colors">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill-rule="evenodd"
+                      d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                      clip-rule="evenodd" />
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+
+                <a href="https://linkedin.com/in/shekharspandey" target="_blank" rel="noopener noreferrer"
+                  aria-label="LinkedIn profile"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-medium bg-white dark:bg-[#1c1c1e] text-[#1d1d1f] dark:text-[#f5f5f7] border border-black/10 dark:border-white/10 hover:border-black/25 dark:hover:border-white/25 transition-colors">
+                  <svg class="w-4 h-4 text-[#0077b5]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                  </svg>
+                  <span>LinkedIn</span>
+                </a>
+
+                <a href="https://x.com/pandeyshekhar47" target="_blank" rel="noopener noreferrer"
+                  aria-label="X (Twitter) profile"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-medium bg-white dark:bg-[#1c1c1e] text-[#1d1d1f] dark:text-[#f5f5f7] border border-black/10 dark:border-white/10 hover:border-black/25 dark:hover:border-white/25 transition-colors">
+                  <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                  </svg>
+                  <span>X</span>
+                </a>
+
+                <a href="https://instagram.com/shekharspandey" target="_blank" rel="noopener noreferrer"
+                  aria-label="Instagram profile"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-medium bg-white dark:bg-[#1c1c1e] text-[#1d1d1f] dark:text-[#f5f5f7] border border-black/10 dark:border-white/10 hover:border-black/25 dark:hover:border-white/25 transition-colors">
+                  <svg class="w-4 h-4 text-[#E1306C]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill-rule="evenodd"
+                      d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z"
+                      clip-rule="evenodd" />
+                  </svg>
+                  <span>Instagram</span>
+                </a>
+
+                <a href="https://facebook.com/shekharspandey" target="_blank" rel="noopener noreferrer"
+                  aria-label="Facebook profile"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-medium bg-white dark:bg-[#1c1c1e] text-[#1d1d1f] dark:text-[#f5f5f7] border border-black/10 dark:border-white/10 hover:border-black/25 dark:hover:border-white/25 transition-colors">
+                  <svg class="w-4 h-4 text-[#1877F2]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill-rule="evenodd"
+                      d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"
+                      clip-rule="evenodd" />
+                  </svg>
+                  <span>Facebook</span>
+                </a>
+
+                <a href="https://wa.me/918392947045" target="_blank" rel="noopener noreferrer"
+                  aria-label="Chat on WhatsApp"
+                  class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-medium bg-white dark:bg-[#1c1c1e] text-[#1d1d1f] dark:text-[#f5f5f7] border border-black/10 dark:border-white/10 hover:border-black/25 dark:hover:border-white/25 transition-colors">
+                  <svg class="w-4 h-4 text-[#25D366]" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M12.031 2C6.515 2 2.032 6.484 2.031 12c0 1.761.465 3.483 1.35 5.006L2 22l5.124-1.344A9.948 9.948 0 0012.03 22c5.514 0 9.998-4.484 9.998-10S17.545 2 12.031 2zm0 18.293a8.215 8.215 0 01-4.178-1.128l-.3-.178-3.1.812.827-3.022-.195-.311a8.225 8.225 0 01-1.257-4.466C3.829 7.427 7.427 3.829 12.031 3.829c4.604 0 8.202 3.598 8.202 8.202a8.226 8.226 0 01-8.202 8.202zM15.345 14.253c-.182.515-1.049.98-1.464 1.011-.384.029-.87-.044-2.453-.7-2.023-.837-3.328-2.91-3.428-3.045-.098-.135-.82-1.091-.82-2.083 0-.992.518-1.482.698-1.671.18-.189.39-.236.52-.236.13 0 .26.002.378.006.124.004.29-.047.453.344.17.406.58 1.417.633 1.523.053.106.088.23.023.361-.066.131-.098.211-.197.329-.098.118-.211.251-.295.344-.098.106-.201.222-.083.427.118.204.526.868 1.127 1.405.776.691 1.425.904 1.629 1.005.204.101.323.084.444-.055.121-.139.526-.612.666-.823.14-.212.281-.176.467-.107.186.069 1.176.554 1.378.655.202.101.336.152.385.236.049.083.049.48-.133.995z" />
+                  </svg>
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Working Contact Form -->
+          <div class="lg:col-span-7 reveal">
+            <form id="contact-form" novalidate class="liquid-glass rounded-3xl p-6 sm:p-9 space-y-5">
+              <!-- Honeypot field to reduce spam without CAPTCHA -->
+              <input type="text" id="contact-honey" name="_honey" tabindex="-1" autocomplete="off" class="hidden"
+                aria-hidden="true">
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="contact-name"
+                    class="block text-xs font-semibold uppercase tracking-wider text-[#6e6e73] dark:text-[#a1a1a6] mb-2">
+                    Name <span class="text-[#0066cc] dark:text-[#2997ff]">*</span>
+                  </label>
+                  <input type="text" id="contact-name" name="name" required autocomplete="name" placeholder="Your name"
+                    class="w-full rounded-xl px-4 py-3 text-sm bg-[#f5f5f7] dark:bg-[#111113] text-[#1d1d1f] dark:text-[#f5f5f7] placeholder-[#6e6e73]/70 dark:placeholder-[#a1a1a6]/60 border border-black/10 dark:border-white/10 focus:outline-none focus:border-[#0066cc] dark:focus:border-[#2997ff]">
+                  <p id="error-name" class="hidden mt-1.5 text-xs text-red-600 dark:text-red-400" role="alert"></p>
+                </div>
+
+                <div>
+                  <label for="contact-email"
+                    class="block text-xs font-semibold uppercase tracking-wider text-[#6e6e73] dark:text-[#a1a1a6] mb-2">
+                    Email <span class="text-[#0066cc] dark:text-[#2997ff]">*</span>
+                  </label>
+                  <input type="email" id="contact-email" name="email" required autocomplete="email"
+                    placeholder="you@example.com"
+                    class="w-full rounded-xl px-4 py-3 text-sm bg-[#f5f5f7] dark:bg-[#111113] text-[#1d1d1f] dark:text-[#f5f5f7] placeholder-[#6e6e73]/70 dark:placeholder-[#a1a1a6]/60 border border-black/10 dark:border-white/10 focus:outline-none focus:border-[#0066cc] dark:focus:border-[#2997ff]">
+                  <p id="error-email" class="hidden mt-1.5 text-xs text-red-600 dark:text-red-400" role="alert"></p>
+                </div>
+              </div>
+
+              <div>
+                <label for="contact-subject"
+                  class="block text-xs font-semibold uppercase tracking-wider text-[#6e6e73] dark:text-[#a1a1a6] mb-2">
+                  Subject
+                </label>
+                <input type="text" id="contact-subject" name="subject"
+                  placeholder="Project inquiry, role, or consultation"
+                  class="w-full rounded-xl px-4 py-3 text-sm bg-[#f5f5f7] dark:bg-[#111113] text-[#1d1d1f] dark:text-[#f5f5f7] placeholder-[#6e6e73]/70 dark:placeholder-[#a1a1a6]/60 border border-black/10 dark:border-white/10 focus:outline-none focus:border-[#0066cc] dark:focus:border-[#2997ff]">
+                <p id="error-subject" class="hidden mt-1.5 text-xs text-red-600 dark:text-red-400" role="alert"></p>
+              </div>
+
+              <div>
+                <label for="contact-message"
+                  class="block text-xs font-semibold uppercase tracking-wider text-[#6e6e73] dark:text-[#a1a1a6] mb-2">
+                  Message <span class="text-[#0066cc] dark:text-[#2997ff]">*</span>
+                </label>
+                <textarea id="contact-message" name="message" rows="5" required
+                  placeholder="Tell me a bit about your project or inquiry..."
+                  class="w-full rounded-xl px-4 py-3 text-sm bg-[#f5f5f7] dark:bg-[#111113] text-[#1d1d1f] dark:text-[#f5f5f7] placeholder-[#6e6e73]/70 dark:placeholder-[#a1a1a6]/60 border border-black/10 dark:border-white/10 focus:outline-none focus:border-[#0066cc] dark:focus:border-[#2997ff] resize-y"></textarea>
+                <p id="error-message" class="hidden mt-1.5 text-xs text-red-600 dark:text-red-400" role="alert"></p>
+              </div>
+
+              <!-- Status Banner (Success / Error) -->
+              <div id="contact-status" class="hidden" aria-live="polite"></div>
+
+              <div class="pt-1">
+                <button id="contact-submit-btn" type="submit"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold bg-[#1d1d1f] text-white dark:bg-[#f5f5f7] dark:text-[#1d1d1f] hover:opacity-90 disabled:opacity-60 disabled:cursor-not-allowed transition-opacity">
+                  <svg id="contact-submit-spinner" class="hidden w-4 h-4 animate-spin-slow" fill="none"
+                    viewBox="0 0 24 24" aria-hidden="true">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                  </svg>
+                  <span id="contact-submit-label">Send Message</span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="py-10 bg-[#f6f7f9] dark:bg-[#0b0c0f] border-t border-black/10 dark:border-white/10">
+    <div
+      class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#6e6e73] dark:text-[#a1a1a6]">
+      <p>&copy; <span id="footer-year">2026</span> Shekhar Pandey. All rights reserved.</p>
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="#home" class="hover:text-[#1d1d1f] dark:hover:text-[#f5f5f7] transition-colors">Home</a>
+        <a href="#about" class="hover:text-[#1d1d1f] dark:hover:text-[#f5f5f7] transition-colors">About</a>
+        <a href="#stack" class="hover:text-[#1d1d1f] dark:hover:text-[#f5f5f7] transition-colors">Stack</a>
+        <a href="#projects" class="hover:text-[#1d1d1f] dark:hover:text-[#f5f5f7] transition-colors">Projects</a>
+        <a href="#services" class="hover:text-[#1d1d1f] dark:hover:text-[#f5f5f7] transition-colors">Services</a>
+        <a href="#contact" class="hover:text-[#1d1d1f] dark:hover:text-[#f5f5f7] transition-colors">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Main Interactive Script -->
+  <script src="./assets/js/main.js"></script>
 </body>
 
 </html>
