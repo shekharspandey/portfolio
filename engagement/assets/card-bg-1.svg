@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <radialGradient id="p1Glow" cx="50%" cy="42%" r="68%">
+      <stop offset="0%" stop-color="#fff9fb"/>
+      <stop offset="60%" stop-color="#fceaf0"/>
+      <stop offset="100%" stop-color="#f6d8e3"/>
+    </radialGradient>
+    <linearGradient id="p1Gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e3be74"/>
+      <stop offset="50%" stop-color="#b48435"/>
+      <stop offset="100%" stop-color="#e3be74"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="1000" fill="url(#p1Glow)"/>
+
+  <!-- Royal Scalloped Jharokha Arch Frame -->
+  <g opacity="0.24" stroke="url(#p1Gold)" stroke-width="1.4">
+    <path d="M72 920 V260 C72 150 180 86 400 66 C620 86 728 150 728 260 V920"/>
+    <path d="M94 900 V272 C94 172 195 112 400 94 C605 112 706 172 706 272 V900" stroke-dasharray="4 5"/>
+  </g>
+
+  <!-- Central Sacred Mandala Halo -->
+  <g transform="translate(400 520)" opacity="0.18" stroke="url(#p1Gold)">
+    <circle r="290" stroke-width="1.2" stroke-dasharray="3 6"/>
+    <circle r="240" stroke-width="1"/>
+    <circle r="185" stroke-width="0.9" stroke-dasharray="2 5"/>
+    <g fill="rgba(196,151,70,0.06)" stroke-width="1">
+      <path d="M0 -240 C22 -190 22 -145 0 -105 C-22 -145 -22 -190 0 -240 Z"/>
+      <path d="M0 -240 C22 -190 22 -145 0 -105 C-22 -145 -22 -190 0 -240 Z" transform="rotate(45)"/>
+      <path d="M0 -240 C22 -190 22 -145 0 -105 C-22 -145 -22 -190 0 -240 Z" transform="rotate(90)"/>
+      <path d="M0 -240 C22 -190 22 -145 0 -105 C-22 -145 -22 -190 0 -240 Z" transform="rotate(135)"/>
+      <path d="M0 -240 C22 -190 22 -145 0 -105 C-22 -145 -22 -190 0 -240 Z" transform="rotate(180)"/>
+      <path d="M0 -240 C22 -190 22 -145 0 -105 C-22 -145 -22 -190 0 -240 Z" transform="rotate(225)"/>
+      <path d="M0 -240 C22 -190 22 -145 0 -105 C-22 -145 -22 -190 0 -240 Z" transform="rotate(270)"/>
+      <path d="M0 -240 C22 -190 22 -145 0 -105 C-22 -145 -22 -190 0 -240 Z" transform="rotate(315)"/>
+    </g>
+  </g>
+</svg>

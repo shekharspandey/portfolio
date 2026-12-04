@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 96" fill="none">
+  <defs>
+    <linearGradient id="rodWood" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f6df9e"/>
+      <stop offset="28%" stop-color="#c9973e"/>
+      <stop offset="65%" stop-color="#7c5216"/>
+      <stop offset="100%" stop-color="#dfb96d"/>
+    </linearGradient>
+    <linearGradient id="finialGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#faebc0"/>
+      <stop offset="50%" stop-color="#c39038"/>
+      <stop offset="100%" stop-color="#754c12"/>
+    </linearGradient>
+    <linearGradient id="tasselSilk" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9e2436"/>
+      <stop offset="60%" stop-color="#731523"/>
+      <stop offset="100%" stop-color="#c9973e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Left Longer Hanging Silk String & Royal Tassel (Latkan) -->
+  <g transform="translate(36, 18)">
+    <line x1="0" y1="0" x2="0" y2="34" stroke="#8b2030" stroke-width="2.2"/>
+    <circle cx="0" cy="14" r="2.2" fill="url(#finialGold)"/>
+    <circle cx="0" cy="34" r="3.2" fill="url(#finialGold)" stroke="#6d4610" stroke-width="0.6"/>
+    <path d="M-5.5 38 L5.5 38 L8.5 68 Q0 72 -8.5 68 Z" fill="url(#tasselSilk)" stroke="#c39038" stroke-width="0.7"/>
+    <line x1="-3" y1="42" x2="-4.5" y2="66" stroke="#f0d28b" stroke-width="0.7" opacity="0.75"/>
+    <line x1="0" y1="42" x2="0" y2="67" stroke="#f0d28b" stroke-width="0.7" opacity="0.75"/>
+    <line x1="3" y1="42" x2="4.5" y2="66" stroke="#f0d28b" stroke-width="0.7" opacity="0.75"/>
+  </g>
+
+  <!-- Right Longer Hanging Silk String & Royal Tassel (Latkan) -->
+  <g transform="translate(644, 18)">
+    <line x1="0" y1="0" x2="0" y2="34" stroke="#8b2030" stroke-width="2.2"/>
+    <circle cx="0" cy="14" r="2.2" fill="url(#finialGold)"/>
+    <circle cx="0" cy="34" r="3.2" fill="url(#finialGold)" stroke="#6d4610" stroke-width="0.6"/>
+    <path d="M-5.5 38 L5.5 38 L8.5 68 Q0 72 -8.5 68 Z" fill="url(#tasselSilk)" stroke="#c39038" stroke-width="0.7"/>
+    <line x1="-3" y1="42" x2="-4.5" y2="66" stroke="#f0d28b" stroke-width="0.7" opacity="0.75"/>
+    <line x1="0" y1="42" x2="0" y2="67" stroke="#f0d28b" stroke-width="0.7" opacity="0.75"/>
+    <line x1="3" y1="42" x2="4.5" y2="66" stroke="#f0d28b" stroke-width="0.7" opacity="0.75"/>
+  </g>
+
+  <!-- Main Extended Carved Scroll Rod Shaft -->
+  <rect x="40" y="6" width="600" height="14" rx="4" fill="url(#rodWood)" stroke="#6d4610" stroke-width="0.9"/>
+
+  <!-- Engraved Filigree Rings & Diamond Motifs Along the Rod -->
+  <g stroke="#6d4610" stroke-width="0.9" opacity="0.72">
+    <line x1="66" y1="6" x2="66" y2="20"/>
+    <line x1="72" y1="6" x2="72" y2="20"/>
+    <line x1="608" y1="6" x2="608" y2="20"/>
+    <line x1="614" y1="6" x2="614" y2="20"/>
+  </g>
+  <g fill="#faebc0" opacity="0.55">
+    <polygon points="118,13 124,9 130,13 124,17"/>
+    <polygon points="178,13 184,9 190,13 184,17"/>
+    <polygon points="238,13 244,9 250,13 244,17"/>
+    <polygon points="430,13 436,9 442,13 436,17"/>
+    <polygon points="490,13 496,9 502,13 496,17"/>
+    <polygon points="550,13 556,9 562,13 556,17"/>
+  </g>
+
+  <!-- Center Medallion Band on Rod -->
+  <rect x="326" y="4" width="28" height="18" rx="3.5" fill="url(#finialGold)" stroke="#6d4610" stroke-width="0.9"/>
+  <circle cx="340" cy="13" r="3.6" fill="#7a1f2d" stroke="#faebc0" stroke-width="0.8"/>
+
+  <!-- Left Ornate Kalash / Lotus Finial End-Cap -->
+  <g transform="translate(0, 0)">
+    <rect x="36" y="3.5" width="7" height="19" rx="2" fill="url(#finialGold)" stroke="#6d4610" stroke-width="0.9"/>
+    <ellipse cx="26" cy="13" rx="9" ry="10" fill="url(#finialGold)" stroke="#6d4610" stroke-width="0.9"/>
+    <circle cx="26" cy="13" r="4.2" fill="#7a1f2d" stroke="#faebc0" stroke-width="0.8"/>
+    <path d="M17 13 C11 8.5 6 10.5 2 13 C6 15.5 11 17.5 17 13 Z" fill="url(#finialGold)" stroke="#6d4610" stroke-width="0.8"/>
+  </g>
+
+  <!-- Right Ornate Kalash / Lotus Finial End-Cap -->
+  <g transform="translate(680, 0) scale(-1, 1)">
+    <rect x="36" y="3.5" width="7" height="19" rx="2" fill="url(#finialGold)" stroke="#6d4610" stroke-width="0.9"/>
+    <ellipse cx="26" cy="13" rx="9" ry="10" fill="url(#finialGold)" stroke="#6d4610" stroke-width="0.9"/>
+    <circle cx="26" cy="13" r="4.2" fill="#7a1f2d" stroke="#faebc0" stroke-width="0.8"/>
+    <path d="M17 13 C11 8.5 6 10.5 2 13 C6 15.5 11 17.5 17 13 Z" fill="url(#finialGold)" stroke="#6d4610" stroke-width="0.8"/>
+  </g>
+</svg>

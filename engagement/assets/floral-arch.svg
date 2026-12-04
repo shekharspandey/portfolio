@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 175" fill="none">
+  <defs>
+    <radialGradient id="rosePink" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ffdce5"/>
+      <stop offset="50%" stop-color="#eb7892"/>
+      <stop offset="100%" stop-color="#b83b56"/>
+    </radialGradient>
+    <radialGradient id="roseBlush" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fff0f3"/>
+      <stop offset="55%" stop-color="#f7aab9"/>
+      <stop offset="100%" stop-color="#d86880"/>
+    </radialGradient>
+    <radialGradient id="lotusGrad" cx="50%" cy="25%" r="75%">
+      <stop offset="0%" stop-color="#ffe8ee"/>
+      <stop offset="60%" stop-color="#f28aa2"/>
+      <stop offset="100%" stop-color="#c44563"/>
+    </radialGradient>
+    <linearGradient id="leafGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7fa171"/>
+      <stop offset="100%" stop-color="#486b42"/>
+    </linearGradient>
+    <linearGradient id="peacockBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e6f78"/>
+      <stop offset="55%" stop-color="#154d59"/>
+      <stop offset="100%" stop-color="#0d3540"/>
+    </linearGradient>
+    <linearGradient id="goldTrim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ebd08f"/>
+      <stop offset="100%" stop-color="#a87a2e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Delicate Golden Arch Garland Base -->
+  <path d="M40 132 Q165 24 300 42 Q435 24 560 132" stroke="url(#goldTrim)" stroke-width="1.6" stroke-dasharray="3 4" opacity="0.7"/>
+
+  <!-- Left Foliage & Floral Cluster -->
+  <g>
+    <path d="M84 96 C62 82 52 62 66 48 C82 58 92 78 84 96 Z" fill="url(#leafGreen)" opacity="0.88"/>
+    <path d="M112 78 C96 58 98 38 114 32 C126 48 124 68 112 78 Z" fill="url(#leafGreen)" opacity="0.82"/>
+    <path d="M58 124 C38 116 26 98 36 82 C54 88 64 106 58 124 Z" fill="url(#leafGreen)" opacity="0.85"/>
+    <path d="M148 56 C138 36 146 18 162 18 C170 34 162 50 148 56 Z" fill="url(#leafGreen)" opacity="0.78"/>
+
+    <!-- Left Pink Rose -->
+    <g transform="translate(86, 84)">
+      <circle r="20" fill="url(#rosePink)"/>
+      <path d="M-12 -4 C-6 -14 8 -14 13 -3 C16 6 8 15 -2 14 C-11 13 -16 4 -12 -4 Z" fill="url(#roseBlush)" opacity="0.88"/>
+      <path d="M-6 -3 C-2 -9 6 -8 8 -1 C9 5 3 9 -3 8 C-7 7 -9 1 -6 -3 Z" fill="#b83b56" opacity="0.6"/>
+      <circle cx="0" cy="0" r="3.5" fill="#8b2038"/>
+    </g>
+
+    <!-- Left Blush Rose -->
+    <g transform="translate(52, 114)">
+      <circle r="14" fill="url(#roseBlush)"/>
+      <path d="M-7 -3 C-3 -9 5 -9 8 -2 C9 4 4 9 -2 8 C-7 7 -9 1 -7 -3 Z" fill="#e26b84" opacity="0.7"/>
+      <circle cx="0" cy="0" r="2.5" fill="#a8354f"/>
+    </g>
+
+    <!-- Left Lotus Bud -->
+    <g transform="translate(132, 62) rotate(-18)">
+      <path d="M0 -18 C8 -8 10 6 0 14 C-10 6 -8 -8 0 -18 Z" fill="url(#lotusGrad)"/>
+      <path d="M-10 -8 C-2 -4 0 6 0 14 C-10 10 -14 0 -10 -8 Z" fill="#f7a8ba" opacity="0.85"/>
+      <path d="M10 -8 C2 -4 0 6 0 14 C10 10 14 0 10 -8 Z" fill="#f7a8ba" opacity="0.85"/>
+    </g>
+  </g>
+
+  <!-- Right Foliage & Floral Cluster (Mirrored) -->
+  <g transform="translate(600, 0) scale(-1, 1)">
+    <path d="M84 96 C62 82 52 62 66 48 C82 58 92 78 84 96 Z" fill="url(#leafGreen)" opacity="0.88"/>
+    <path d="M112 78 C96 58 98 38 114 32 C126 48 124 68 112 78 Z" fill="url(#leafGreen)" opacity="0.82"/>
+    <path d="M58 124 C38 116 26 98 36 82 C54 88 64 106 58 124 Z" fill="url(#leafGreen)" opacity="0.85"/>
+    <path d="M148 56 C138 36 146 18 162 18 C170 34 162 50 148 56 Z" fill="url(#leafGreen)" opacity="0.78"/>
+
+    <g transform="translate(86, 84)">
+      <circle r="20" fill="url(#rosePink)"/>
+      <path d="M-12 -4 C-6 -14 8 -14 13 -3 C16 6 8 15 -2 14 C-11 13 -16 4 -12 -4 Z" fill="url(#roseBlush)" opacity="0.88"/>
+      <path d="M-6 -3 C-2 -9 6 -8 8 -1 C9 5 3 9 -3 8 C-7 7 -9 1 -6 -3 Z" fill="#b83b56" opacity="0.6"/>
+      <circle cx="0" cy="0" r="3.5" fill="#8b2038"/>
+    </g>
+
+    <g transform="translate(52, 114)">
+      <circle r="14" fill="url(#roseBlush)"/>
+      <path d="M-7 -3 C-3 -9 5 -9 8 -2 C9 4 4 9 -2 8 C-7 7 -9 1 -7 -3 Z" fill="#e26b84" opacity="0.7"/>
+      <circle cx="0" cy="0" r="2.5" fill="#a8354f"/>
+    </g>
+
+    <g transform="translate(132, 62) rotate(-18)">
+      <path d="M0 -18 C8 -8 10 6 0 14 C-10 6 -8 -8 0 -18 Z" fill="url(#lotusGrad)"/>
+      <path d="M-10 -8 C-2 -4 0 6 0 14 C-10 10 -14 0 -10 -8 Z" fill="#f7a8ba" opacity="0.85"/>
+      <path d="M10 -8 C2 -4 0 6 0 14 C10 10 14 0 10 -8 Z" fill="#f7a8ba" opacity="0.85"/>
+    </g>
+  </g>
+
+  <!-- Left Royal Indian Peacock -->
+  <g transform="translate(182, 34)">
+    <!-- Tail Feathers -->
+    <path d="M22 46 C-4 44 -20 56 -28 72 C-12 72 4 64 20 52 Z" fill="url(#peacockBlue)" opacity="0.9"/>
+    <path d="M20 42 C-8 34 -26 40 -36 52 C-18 56 -2 54 18 48 Z" fill="#238477" opacity="0.85"/>
+    <circle cx="-22" cy="54" r="4" fill="url(#goldTrim)"/>
+    <circle cx="-22" cy="54" r="2" fill="#154d59"/>
+    <circle cx="-12" cy="64" r="3.5" fill="url(#goldTrim)"/>
+    <circle cx="-12" cy="64" r="1.7" fill="#154d59"/>
+    <!-- Body & Neck -->
+    <path d="M18 44 C26 32 34 22 36 12 C37 7 42 5 45 8 C47 11 45 15 41 16 C40 24 44 36 36 46 C30 52 20 50 18 44 Z" fill="url(#peacockBlue)"/>
+    <!-- Crest Crown -->
+    <path d="M40 6 L37 1 M42 6 L42 0 M44 6 L47 2" stroke="url(#goldTrim)" stroke-width="1.2" stroke-linecap="round"/>
+    <circle cx="42" cy="10" r="1.2" fill="#fffdf8"/>
+    <!-- Gold Wing Detail -->
+    <path d="M23 42 C28 36 34 38 33 44 C30 47 24 46 23 42 Z" fill="url(#goldTrim)" opacity="0.75"/>
+  </g>
+
+  <!-- Right Royal Indian Peacock (Mirrored) -->
+  <g transform="translate(418, 34) scale(-1, 1)">
+    <path d="M22 46 C-4 44 -20 56 -28 72 C-12 72 4 64 20 52 Z" fill="url(#peacockBlue)" opacity="0.9"/>
+    <path d="M20 42 C-8 34 -26 40 -36 52 C-18 56 -2 54 18 48 Z" fill="#238477" opacity="0.85"/>
+    <circle cx="-22" cy="54" r="4" fill="url(#goldTrim)"/>
+    <circle cx="-22" cy="54" r="2" fill="#154d59"/>
+    <circle cx="-12" cy="64" r="3.5" fill="url(#goldTrim)"/>
+    <circle cx="-12" cy="64" r="1.7" fill="#154d59"/>
+    <path d="M18 44 C26 32 34 22 36 12 C37 7 42 5 45 8 C47 11 45 15 41 16 C40 24 44 36 36 46 C30 52 20 50 18 44 Z" fill="url(#peacockBlue)"/>
+    <path d="M40 6 L37 1 M42 6 L42 0 M44 6 L47 2" stroke="url(#goldTrim)" stroke-width="1.2" stroke-linecap="round"/>
+    <circle cx="42" cy="10" r="1.2" fill="#fffdf8"/>
+    <path d="M23 42 C28 36 34 38 33 44 C30 47 24 46 23 42 Z" fill="url(#goldTrim)" opacity="0.75"/>
+  </g>
+</svg>

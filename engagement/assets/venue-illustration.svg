@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 115" fill="none">
+  <defs>
+    <linearGradient id="hGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ebd08e"/>
+      <stop offset="50%" stop-color="#b68737"/>
+      <stop offset="100%" stop-color="#8c611b"/>
+    </linearGradient>
+    <linearGradient id="hWall" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fffdf8"/>
+      <stop offset="100%" stop-color="#f2e2c4"/>
+    </linearGradient>
+    <linearGradient id="hWindow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#f7dca0"/>
+      <stop offset="100%" stop-color="#d89d3e"/>
+    </linearGradient>
+    <linearGradient id="hRoof" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8b2333"/>
+      <stop offset="50%" stop-color="#6b1824"/>
+      <stop offset="100%" stop-color="#8b2333"/>
+    </linearGradient>
+    <linearGradient id="hTree" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7fa171"/>
+      <stop offset="100%" stop-color="#486b42"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft Warm Glow -->
+  <ellipse cx="160" cy="64" rx="130" ry="42" fill="rgba(235, 208, 142, 0.16)"/>
+
+  <!-- Resort Palm Trees & Hedges -->
+  <g opacity="0.9">
+    <!-- Left Palm -->
+    <path d="M48 99 Q50 76 53 60" stroke="#7a5b3e" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M53 60 C42 54 34 58 31 64 M53 60 C44 48 36 46 32 50 M53 60 C62 52 70 55 72 62 M53 60 C60 48 66 46 69 50" stroke="url(#hTree)" stroke-width="2.4" stroke-linecap="round"/>
+    <!-- Right Palm -->
+    <path d="M272 99 Q270 76 267 60" stroke="#7a5b3e" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M267 60 C278 54 286 58 289 64 M267 60 C276 48 284 46 288 50 M267 60 C258 52 250 55 248 62 M267 60 C260 48 254 46 251 50" stroke="url(#hTree)" stroke-width="2.4" stroke-linecap="round"/>
+    <!-- Garden Hedges -->
+    <ellipse cx="66" cy="94" rx="14" ry="6" fill="url(#hTree)"/>
+    <ellipse cx="254" cy="94" rx="14" ry="6" fill="url(#hTree)"/>
+  </g>
+
+  <!-- Left & Right Resort Wings (2-Storey Hotel Blocks) -->
+  <rect x="74" y="48" width="44" height="50" rx="1.5" fill="url(#hWall)" stroke="url(#hGold)" stroke-width="1.2"/>
+  <rect x="72" y="44" width="48" height="4.5" rx="1" fill="url(#hRoof)"/>
+  <rect x="202" y="48" width="44" height="50" rx="1.5" fill="url(#hWall)" stroke="url(#hGold)" stroke-width="1.2"/>
+  <rect x="200" y="44" width="48" height="4.5" rx="1" fill="url(#hRoof)"/>
+
+  <!-- Wing Lit Hotel Windows -->
+  <g fill="url(#hWindow)" stroke="#9c722c" stroke-width="0.6">
+    <rect x="82" y="56" width="10" height="12" rx="1"/>
+    <rect x="99" y="56" width="10" height="12" rx="1"/>
+    <rect x="82" y="74" width="10" height="12" rx="1"/>
+    <rect x="99" y="74" width="10" height="12" rx="1"/>
+
+    <rect x="211" y="56" width="10" height="12" rx="1"/>
+    <rect x="228" y="56" width="10" height="12" rx="1"/>
+    <rect x="211" y="74" width="10" height="12" rx="1"/>
+    <rect x="228" y="74" width="10" height="12" rx="1"/>
+  </g>
+
+  <!-- Central 3-Storey Main Hotel & Banquet Building -->
+  <rect x="118" y="28" width="84" height="70" rx="2" fill="url(#hWall)" stroke="url(#hGold)" stroke-width="1.4"/>
+  <!-- Flat Luxury Roofline & Cornice -->
+  <rect x="114" y="22" width="92" height="6" rx="1.5" fill="url(#hRoof)" stroke="url(#hGold)" stroke-width="0.9"/>
+  <rect x="136" y="16" width="48" height="6" rx="1" fill="url(#hGold)"/>
+
+  <!-- Upper Floor Hotel Suite Windows & Balconies -->
+  <g fill="url(#hWindow)" stroke="#9c722c" stroke-width="0.6">
+    <rect x="128" y="34" width="13" height="12" rx="1"/>
+    <rect x="153" y="34" width="14" height="12" rx="1"/>
+    <rect x="179" y="34" width="13" height="12" rx="1"/>
+
+    <rect x="128" y="52" width="13" height="12" rx="1"/>
+    <rect x="153" y="52" width="14" height="12" rx="1"/>
+    <rect x="179" y="52" width="13" height="12" rx="1"/>
+  </g>
+
+  <!-- Grand Hotel Lobby Canopy (Porte-Cochere) -->
+  <path d="M134 72 H186 L191 77 H129 Z" fill="url(#hRoof)" stroke="url(#hGold)" stroke-width="1"/>
+  <!-- Lobby Glass Doors -->
+  <rect x="142" y="77" width="36" height="21" fill="#7a1f2d" stroke="url(#hGold)" stroke-width="1.1"/>
+  <rect x="148" y="79" width="10" height="19" fill="url(#hWindow)" opacity="0.72"/>
+  <rect x="162" y="79" width="10" height="19" fill="url(#hWindow)" opacity="0.72"/>
+  <!-- Entrance Pillars -->
+  <rect x="135" y="77" width="4" height="21" fill="url(#hGold)"/>
+  <rect x="181" y="77" width="4" height="21" fill="url(#hGold)"/>
+
+  <!-- Courtyard Ground Line -->
+  <path d="M24 99 H296" stroke="url(#hGold)" stroke-width="1.5" opacity="0.85"/>
+</svg>

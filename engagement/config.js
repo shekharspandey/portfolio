@@ -8,10 +8,9 @@
  */
 
 window.ENGAGEMENT_CONFIG = {
-  // 1. Top Sanskrit Mangalacharan & Hindi Meaning
+  // 1. Top Sanskrit Mangalacharan
   mangalacharan: {
     shloka: "वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ।\nनिर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा॥",
-    meaning: "हे विशालकाय एवं करोड़ों सूर्यों के समान तेजस्वी श्रीगणेश, हमारे समस्त शुभ कार्य सदैव निर्विघ्न पूर्ण करें।",
   },
 
   // 2. Couple Names & Bilingual Invitation Message
@@ -33,8 +32,8 @@ window.ENGAGEMENT_CONFIG = {
     dateDisplay: "Monday, 14 December 2026",
     todayBadge: "Countdown Completed · 14 December 2026",
     todayTitle: "Engagement is Today!",
-    todaySubtitle: "शुभ सगाई आज है · We look forward to celebrating this joyous day with you.",
-    pastMessage: "Happily Engaged · आपके स्नेह एवं आशीर्वाद के लिए हृदय से धन्यवाद।",
+    todaySubtitle: "We look forward to celebrating this joyous day with you.",
+    pastMessage: "Happily Engaged · Thank you for your love and blessings.",
   },
 
   // 4. Venue & Google Maps Location
@@ -45,17 +44,15 @@ window.ENGAGEMENT_CONFIG = {
     googleMapsUrl: "https://maps.app.goo.gl/5PmrsoZZetPqZ7sz6",
   },
 
-  // 5. WhatsApp RSVP & Sharing Configuration
+  // 5. WhatsApp Sharing Configuration
   whatsapp: {
-    rsvpNumber: "918392947045",
-    rsvpMessage: "Namaste! Confirming my presence for Shekhar & Dipika's Engagement Ceremony on 14 December 2026 at Solitaire Resort and Banquet Hall, Pilibhit.",
     canonicalUrl: "https://shekharpandey.com/engagement/",
-    sharePrefix: "सप्रेम नमस्कार! You are warmly invited to the Engagement Ceremony of Shekhar & Dipika. View the digital invitation:",
+    sharePrefix: "Warm regards! You are warmly invited to the Engagement Ceremony of Shekhar & Dipika. View the digital invitation:",
   },
 
   // 6. Bottom Closing Note (Warm family signature — no shloka)
   closing: {
     line: "With love and blessings from our entire family, we invite you to join us in celebrating this beautiful beginning ❤️",
-    subline: "Your presence and blessings mean the world to us.",
+    subline: "Devendra Kumar Pandey &amp; Nirmala Devi",
   },
 };
