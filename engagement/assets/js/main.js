@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * 3-Page Animated Engagement Invitation Controller — Shekhar & Dipika
+ * 3-Page Animated Engagement Invitation Controller
  * Reads all event details from window.ENGAGEMENT_CONFIG (engagement/config.js)
  * ============================================================================
  */
@@ -132,7 +132,6 @@
         prefix,
         inviteUrl,
         '',
-        `Couple: ${couple.groom || 'Shekhar'} & ${couple.bride || 'Dipika'}`,
         `Date: ${event.dateDisplay || ''}`,
         `Venue: ${venue.display || ''}`,
         `Directions: ${venue.googleMapsUrl || ''}`,

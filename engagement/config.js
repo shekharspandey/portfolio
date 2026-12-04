@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * ENGAGEMENT INVITATION CONFIGURATION — SHEKHAR & DIPIKA
+ * ENGAGEMENT INVITATION CONFIGURATION
  * ============================================================================
  * Centralized configuration for all event details.
  * Update any field below to change the invitation text, date, venue, or links.
@@ -47,7 +47,7 @@ window.ENGAGEMENT_CONFIG = {
   // 5. WhatsApp Sharing Configuration
   whatsapp: {
     canonicalUrl: "https://shekharpandey.com/engagement/",
-    sharePrefix: "Warm regards! You are warmly invited to the Engagement Ceremony of Shekhar & Dipika. View the digital invitation:",
+    sharePrefix: "Warm regards! You are warmly invited to the Engagement Ceremony. View the digital invitation:",
   },
 
   // 6. Bottom Closing Note (Warm family signature — no shloka)
