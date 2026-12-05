@@ -32,7 +32,7 @@
     setText('mangal-shloka', mangal.shloka || '');
     setText('couple-kicker', couple.kicker || '');
     setText('couple-groom', couple.groom || 'Shekhar');
-    setText('couple-bride', couple.bride || 'Dipika');
+    setText('couple-bride', couple.bride || 'Deepika');
     setText('invitation-message', couple.invitationMessage || '');
 
     setText('event-date', event.dateDisplay || '');

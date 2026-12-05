@@ -16,7 +16,7 @@ window.ENGAGEMENT_CONFIG = {
   // 2. Couple Names & Bilingual Invitation Message
   couple: {
     groom: "Shekhar",
-    bride: "Dipika",
+    bride: "Deepika",
     kicker: "Engagement Ceremony",
     invitationMessage:
       "With the blessings of our families and elders, we joyfully invite you to celebrate our Engagement Ceremony",
@@ -26,7 +26,7 @@ window.ENGAGEMENT_CONFIG = {
   // Note: No specific ceremony time was provided, so `isoTarget` defaults to
   // the start of the engagement date (00:00:00 IST, +05:30).
   event: {
-    pageTitle: "Engagement Invitation — Shekhar & Dipika | 14 December 2026",
+    pageTitle: "Engagement Invitation — Shekhar & Deepika | 14 December 2026",
     isoTarget: "2026-12-14T00:00:00+05:30",
     isoEndOfDay: "2026-12-14T23:59:59+05:30",
     dateDisplay: "Monday, 14 December 2026",
